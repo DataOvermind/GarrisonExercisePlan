@@ -1,0 +1,71 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class BuildTower : MonoBehaviour
+{
+    [Header("挂载")]
+    public MapGrid _grid;
+    public Camera _cam;
+    
+    GameObject _selectedPrefab;     // 当前选中的塔 Prefab
+    private Tower tower;
+    int _nextId = 1;
+    
+    /// <summary>UI 按钮调这个：选中要建哪种塔</summary>
+    public void SelectTower(GameObject prefab)
+    {
+        _selectedPrefab = prefab;
+        tower = prefab != null ? prefab.GetComponent<Tower>() : null;
+
+        if (prefab != null && tower == null)
+            Debug.LogWarning($"[Build] {prefab.name} 上没有 Tower 组件", this);
+
+        Tip(prefab == null ? "取消选择" : $"选中 {prefab.name}");
+    }
+    
+     void Update()
+    {
+        if (_selectedPrefab == null || tower == null) return;                  // 没选塔
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;  // 点在 UI 上
+
+        if (Input.GetMouseButtonDown(0))
+            TryBuild(MouseToCell());
+    }
+
+    bool TryBuild(Vector2Int cell)
+    {
+        if (!_grid.InBounds(cell.x, cell.y))    { Tip("超出地图"); return false; }
+        if (!_grid.IsBuildable(cell.x, cell.y)) { Tip("这里不能建造"); return false; }
+
+        int cost = tower.buildCost;
+        if (Economy.Instance.currentCoins < cost)       { Tip($"金币不足（需要 {cost}）"); return false; }
+
+        int id = _nextId++;
+        if (!_grid.TryOccupy(cell.x, cell.y, id)) { Tip("格子被占用"); return false; }
+
+        Economy.Instance.EconomyDecrease(cost);
+
+        Vector3 pos = _grid.CellCenterToWorld(cell.x, cell.y);
+        pos.z = 0f;
+        Instantiate(_selectedPrefab, pos, Quaternion.identity);
+
+        Tip($"建成，花费 {cost}，剩余 {Economy.Instance.currentCoins}");
+        return true;
+    }
+
+    public Vector2Int  MouseToCell() 
+    { 
+        Vector3 screenPos =Input.mousePosition;//取得鼠标位置
+        screenPos.z =-_cam.transform.position.z;//平衡z轴
+        Vector3 worldPos = _cam.ScreenToWorldPoint(screenPos);//将鼠标位置转换为世界坐标
+        return _grid.WorldToCell(worldPos);//将世界坐标转换为格子坐标并返回
+    }
+
+   
+    private void Tip(string msg)
+    {
+        Debug.Log(msg);
+    }
+} 

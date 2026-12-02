@@ -1,0 +1,80 @@
+using System;
+using UnityEngine;
+
+public enum SpawnRule
+{
+    All,        // 本波使用全部刷怪点
+    RandomOne,  // 本波随机挑 1 个刷怪点
+    RandomN     // 本波随机挑 N 个刷怪点
+}
+
+public class WaveManager :MonoBehaviour
+{
+    public static WaveManager Instance ;//单例模式 
+    public int totalWaves = 13;//总波数
+    public int currentWave { get; private set; }//当前波数
+    public int aliveCount{get; private set;}//当前存活敌人数量
+
+    public event Action<int,int> OnWaveChanged;//波数改变事件
+    public event Action<int> OnAliveCountChanged;//存活敌人数量改变事件
+
+    [Header("引用")]
+    public EnemySpawn spawner;
+
+    [Header("价值曲线")]
+    public int baseValue = 1000;//基础价值
+    public float valueMultiplier = 1.2f;//价值倍数
+    public int maxValue = 10000;//最大价值
+
+    
+    [Header("怪物池")]         //本波可能出现的怪
+    public EnemyParameter[] pool;   // 拖多个 EnemyDef 进来，空位会被跳过
+    public int maxCount = 200;  // 数量上限，防止单个怪过多
+
+    [Header("刷怪点规则")]
+    public SpawnRule spawnRule = SpawnRule.All; // 默认全部
+    public int randomCount = 2;   // RandomN 时用：挑几个点
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+        /// <summary>开下一波（按空格、按钮都调这个）</summary>
+    public void StartNextWave()
+    {
+        if (currentWave >= totalWaves) return;
+        if (spawner == null) { Debug.LogError("[WaveManager] 没拖 spawner", this); return; }
+
+        currentWave++;
+        aliveCount = 0;
+        OnWaveChanged?.Invoke(currentWave, totalWaves);
+
+        spawner.SpawnWave();                              // ← 关键：真正开始
+    }
+   
+
+    public void OnEnemySpawned()
+    {
+        aliveCount++;
+        OnAliveCountChanged?.Invoke(aliveCount);
+    }//敌人生成时调用
+
+    public void OnEnemyRemoved()
+    {
+        if (aliveCount <= 0) return;                    // 已经是 0，忽略
+        aliveCount--;
+        OnAliveCountChanged?.Invoke(aliveCount);  
+    }//敌人销毁时调用
+
+    public int GetWaveBudget(int wave)
+    {
+        if (wave <= 0) return baseValue;
+
+        float v = baseValue * Mathf.Pow(valueMultiplier, wave - 1);
+        return Mathf.Clamp(Mathf.RoundToInt(v), baseValue, maxValue);
+    }
+
+
+
+}
