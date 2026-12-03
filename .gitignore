@@ -112,3 +112,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# 字体源文件：TMP 已烘焙为静态图集，不需要 OTF
+Assets/OTF/**/*.otf
