@@ -18,5 +18,5 @@ public class BasePlot : ScriptableObject
 
     [Header("显示")]
     public Sprite sprite;
-    public Color tint = Color.white;
+    public Color init = Color.white;
 }
