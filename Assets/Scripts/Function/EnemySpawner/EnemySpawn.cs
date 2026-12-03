@@ -46,6 +46,7 @@ public class EnemySpawn : MonoBehaviour
         int budget=WaveManager.Instance.baseValue; // 默认预算
     
         if (WaveManager.Instance != null)  budget = WaveManager.Instance.GetWaveBudget(WaveManager.Instance.currentWave);
+        WaveManager.Instance.currentWaveValue = budget; // 更新当前波次剩余价值
 
 
         List<EnemyParameter> list = BuildWave(budget,maxIndex);      // 按预算组出"这一波有哪些怪"

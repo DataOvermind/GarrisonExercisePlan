@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Bits: 64
   flow: {fileID: 0}
   BulletPrefab: {fileID: 196129145027261517, guid: 103a4241dc9e818488c77de10c24b1be, type: 3}
-  buildCost: 0
+  buildCost: 10
   fireGap: 0.5
   fireCooldownTime: 0
   turnSpeed: 3

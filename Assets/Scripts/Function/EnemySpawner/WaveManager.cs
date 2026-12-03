@@ -15,7 +15,8 @@ public class WaveManager :MonoBehaviour
     public int currentWave { get; private set; }//当前波数
     public int aliveCount{get; private set;}//当前存活敌人数量
 
-    public event Action<int,int> OnWaveChanged;//波数改变事件
+    public event Action<int,int> OnWaveStart;//波数开始事件
+    public event Action<int,int> OnWaveOver;//波数结束事件
     public event Action<int> OnAliveCountChanged;//存活敌人数量改变事件
 
     [Header("引用")]
@@ -25,7 +26,8 @@ public class WaveManager :MonoBehaviour
     public int baseValue = 1000;//基础价值
     public float valueMultiplier = 1.2f;//价值倍数
     public int maxValue = 10000;//最大价值
-
+    public int currentWaveValue;//当前波次剩余价值
+    
     
     [Header("怪物池")]         //本波可能出现的怪
     public EnemyParameter[] pool;   // 拖多个 EnemyDef 进来，空位会被跳过
@@ -40,15 +42,16 @@ public class WaveManager :MonoBehaviour
         Instance = this;
     }
 
+
         /// <summary>开下一波（按空格、按钮都调这个）</summary>
     public void StartNextWave()
     {
         if (currentWave >= totalWaves) return;
         if (spawner == null) { Debug.LogError("[WaveManager] 没拖 spawner", this); return; }
 
-        currentWave++;
+       
         aliveCount = 0;
-        OnWaveChanged?.Invoke(currentWave, totalWaves);
+        OnWaveStart?.Invoke(currentWave, totalWaves);
 
         spawner.SpawnWave();                              // ← 关键：真正开始
     }
@@ -75,6 +78,10 @@ public class WaveManager :MonoBehaviour
         return Mathf.Clamp(Mathf.RoundToInt(v), baseValue, maxValue);
     }
 
-
+    public void OnWaveFinished()
+    {   
+        currentWave++;
+        OnWaveOver?.Invoke(currentWave, totalWaves);
+    }
 
 }

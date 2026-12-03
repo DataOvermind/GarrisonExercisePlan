@@ -7,19 +7,49 @@ public class WaveTime : MonoBehaviour
     public float waveDuration = 180f;//波持续时间
     public float elapsedTime { get; private set; }//经过时间
     public float remainingTime;//剩余时间
+    public bool isWaving { get; private set; }//是否在波次中
 
     void Awake()
     {
         Instance = this;
     }
 
-    void Update()
+    void Start()
     {
-        elapsedTime += Time.deltaTime;
-        remainingTime = waveDuration - elapsedTime;
+        elapsedTime = 0f;
+        remainingTime = waveDuration;
+        isWaving = false;
+        //订阅事件
+        WaveManager.Instance.OnWaveStart += OnWaveStart;
+        WaveManager.Instance.OnWaveOver += OnWaveOver;
     }
 
+    void Update()
+    {   
+        if(!isWaving) return;
 
+        elapsedTime += Time.deltaTime;
+        remainingTime = waveDuration - elapsedTime;
+        if(remainingTime <= 0)
+        {
+            remainingTime = 0;
+            WaveManager.Instance.OnWaveFinished();
+        }
+    }
+
+    void OnWaveStart(int currentWave, int totalWaves)
+    {
+        elapsedTime = 0f;
+        remainingTime = waveDuration;
+        isWaving = true;
+    }
+
+    void OnWaveOver(int currentWave, int totalWaves)
+    {
+        elapsedTime = 0f;
+        remainingTime = waveDuration;
+        isWaving = false;
+    }
 
     
 }

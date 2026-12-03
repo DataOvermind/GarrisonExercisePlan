@@ -3240,7 +3240,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 884, y: -49}
+  m_AnchoredPosition: {x: 850, y: -46}
   m_SizeDelta: {x: 910, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &742923641
@@ -4771,6 +4771,7 @@ GameObject:
   - component: {fileID: 1382883450}
   - component: {fileID: 1382883452}
   - component: {fileID: 1382883451}
+  - component: {fileID: 1382883453}
   m_Layer: 5
   m_Name: Time
   m_TagString: Untagged
@@ -4817,9 +4818,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '180
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4896,6 +4895,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1382883449}
   m_CullTransparentMesh: 1
+--- !u!114 &1382883453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382883449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb0554ee0e4cfb8459e50d1053ab310a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 1382883451}
 --- !u!1 &1396879326
 GameObject:
   m_ObjectHideFlags: 0
@@ -5266,6 +5278,7 @@ GameObject:
   - component: {fileID: 1429927701}
   - component: {fileID: 1429927700}
   - component: {fileID: 1429927699}
+  - component: {fileID: 1429927702}
   m_Layer: 5
   m_Name: Tower2
   m_TagString: Untagged
@@ -5375,6 +5388,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1429927697}
   m_CullTransparentMesh: 1
+--- !u!114 &1429927702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429927697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 290227154541107485, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+  highlight: {fileID: 1429927700}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 0.9811321, g: 0.124955505, b: 0.124955505, a: 1}
 --- !u!1 &1431800602
 GameObject:
   m_ObjectHideFlags: 0
@@ -98262,6 +98292,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1619554896}
+  - component: {fileID: 1619554897}
   m_Layer: 5
   m_Name: ProgressBar
   m_TagString: Untagged
@@ -98287,9 +98318,22 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 23, y: 298}
+  m_AnchoredPosition: {x: 30, y: 250}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1619554897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1619554895}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18776a3994026b84298252611fe24037, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fillImage: {fileID: 742923641}
 --- !u!1 &1650158525
 GameObject:
   m_ObjectHideFlags: 0
@@ -99084,6 +99128,7 @@ GameObject:
   - component: {fileID: 1819914758}
   - component: {fileID: 1819914757}
   - component: {fileID: 1819914756}
+  - component: {fileID: 1819914759}
   m_Layer: 5
   m_Name: NextWaveButton
   m_TagString: Untagged
@@ -99108,7 +99153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 20, y: 520}
+  m_AnchoredPosition: {x: 0, y: 520}
   m_SizeDelta: {x: 516.9105, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819914756
@@ -99154,19 +99199,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1819914757}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2113045016}
-        m_TargetAssemblyTypeName: WaveManager, Assembly-CSharp
-        m_MethodName: StartNextWave
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1819914757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99205,6 +99238,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819914754}
   m_CullTransparentMesh: 1
+--- !u!114 &1819914759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819914754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53bc4fb1f416c394b93281163ad12ecc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1835881056
 GameObject:
   m_ObjectHideFlags: 0
@@ -100012,6 +100057,7 @@ GameObject:
   - component: {fileID: 2113045013}
   - component: {fileID: 2113045015}
   - component: {fileID: 2113045016}
+  - component: {fileID: 2113045017}
   m_Layer: 0
   m_Name: ///System
   m_TagString: Untagged
@@ -100078,12 +100124,27 @@ MonoBehaviour:
   baseValue: 1000
   valueMultiplier: 1.2
   maxValue: 10000
+  currentWaveValue: 0
   pool:
   - {fileID: 11400000, guid: 9c9fa84f76913164d92f71d2ca04a542, type: 2}
   - {fileID: 11400000, guid: 0f3ec6ea48c604f49ad4c5b61c21fd4d, type: 2}
   maxCount: 200
   spawnRule: 0
   randomCount: 2
+--- !u!114 &2113045017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113045012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 308c8518996a81841b3ace993cd64b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waveDuration: 180
+  remainingTime: 0
 --- !u!1 &2138288762
 GameObject:
   m_ObjectHideFlags: 0
@@ -100175,6 +100236,10 @@ PrefabInstance:
       propertyPath: flow
       value: 
       objectReference: {fileID: 1378076034}
+    - target: {fileID: 6937332808513745506, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+      propertyPath: buildCost
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 46.5
