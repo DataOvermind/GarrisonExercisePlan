@@ -28,7 +28,7 @@ public class Bullet : MonoBehaviour
 
     public void BeFired()
     {   
-        // if (_target != null)// 追踪效果
+        // if (_target != null)//追踪效果
         //     dir = (_target.transform.position - transform.position).normalized;
 
         transform.position = new Vector3(transform.position.x +  firingV*dir.x * Time.deltaTime,transform.position.y+dir.y *firingV * Time.deltaTime,transform.position.z);//位移
