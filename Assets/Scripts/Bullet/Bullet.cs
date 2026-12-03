@@ -28,7 +28,7 @@ public class Bullet : MonoBehaviour
 
     public void BeFired()
     {   
-        // if (_target != null)                        // 追踪效果
+        // if (_target != null)// 追踪效果
         //     dir = (_target.transform.position - transform.position).normalized;
 
         transform.position = new Vector3(transform.position.x +  firingV*dir.x * Time.deltaTime,transform.position.y+dir.y *firingV * Time.deltaTime,transform.position.z);//位移
@@ -53,7 +53,7 @@ public class Bullet : MonoBehaviour
         enemy.TakeDamage(baseDamage);//敌人扣血
         if(hitVfx !=null)Instantiate(hitVfx, transform.position, Quaternion.identity);
         // 在子弹当前位置生成一个独立的特效物体；
-        Destroy(gameObject);   //销毁自己
+        Destroy(gameObject); //销毁自己，先销毁，后使用对象池，减少性能消耗
 
     }
 
