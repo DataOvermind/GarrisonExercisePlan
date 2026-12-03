@@ -49,10 +49,10 @@ public class Bullet : MonoBehaviour
 
         Enemy enemy = other.GetComponent<Enemy>();
         if(enemy ==null)return;
-        isHited =true;
         enemy.TakeDamage(baseDamage);//敌人扣血
+        isHited =true;
         if(hitVfx !=null)Instantiate(hitVfx, transform.position, Quaternion.identity);
-        // 在子弹当前位置生成一个独立的特效物体；
+        // 在子弹当前位置生成一个独立的特效物体;
         Destroy(gameObject); //销毁自己，先销毁，后使用对象池，减少性能消耗
 
     }
