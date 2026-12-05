@@ -33,18 +33,25 @@ public class WaveTime : MonoBehaviour
         if(remainingTime <= 0)
         {
             remainingTime = 0;
-            WaveManager.Instance.OnWaveFinished();
+            WaveManager.Instance.OnWaveTimeFinished();
         }
     }
 
-    void OnWaveStart(int currentWave, int totalWaves)
+    void OnDestroy()
+    {
+        //取消订阅事件
+        WaveManager.Instance.OnWaveStart -= OnWaveStart;
+        WaveManager.Instance.OnWaveOver -= OnWaveOver;
+    }
+
+    public void OnWaveStart(int currentWave, int totalWaves)
     {
         elapsedTime = 0f;
         remainingTime = waveDuration;
         isWaving = true;
     }
 
-    void OnWaveOver(int currentWave, int totalWaves)
+    public void OnWaveOver(int currentWave, int totalWaves)
     {
         elapsedTime = 0f;
         remainingTime = waveDuration;

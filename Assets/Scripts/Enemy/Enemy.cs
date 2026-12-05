@@ -38,9 +38,9 @@ public class Enemy : MonoBehaviour
     }
 
      /// <summary>到达终点时触发事件（漏怪扣血接这里）</summary>
-    public event Action OnReachedStrongHold;
+    public static event Action OnReachedStrongHold;
     /// <summary>死亡时触发（计分、掉落金币接这里）</summary>
-    public event Action OnDied;
+    public static event Action OnDied;
 
 
     public void InitandSetField(FlowField flowField,EnemyParameter p)
@@ -141,7 +141,8 @@ public class Enemy : MonoBehaviour
         _isDead =true;
         OnDied?.Invoke();//唤起死亡事件
         Economy.Instance.EconomyAdd(enemy.bounty);  // 敌人死亡，为玩家添加金币
-        if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved();
+        
+        if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved(this);//通知波次管理器，敌人死亡
         if(enemy.deathVfx!=null)Instantiate(enemy.deathVfx,transform.position,Quaternion.identity);//播放特效
         Destroy(gameObject);//先销毁对象，之后构建对象池
     }
@@ -149,8 +150,8 @@ public class Enemy : MonoBehaviour
     public void ReachStrongHold()
     {
         _isArrived=true;
+        if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved(this);//通知波次管理器，敌人到达终点
         OnReachedStrongHold?.Invoke();//唤醒到达事件
-        if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved();
         Destroy(gameObject);//先销毁对象，之后构建对象池
         return;
     }

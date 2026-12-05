@@ -3240,7 +3240,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 850, y: -46}
+  m_AnchoredPosition: {x: 884, y: -49}
   m_SizeDelta: {x: 910, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &742923641
@@ -3268,7 +3268,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0.358
+  m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -4005,7 +4005,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 990238430}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a813521e5d1aa594aaba834db37f0990, type: 3}
   m_Name: 
@@ -98307,7 +98307,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1619554895}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -98334,6 +98334,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillImage: {fileID: 742923641}
+  allValue: 0
+  aliveValue: 0
 --- !u!1 &1650158525
 GameObject:
   m_ObjectHideFlags: 0
@@ -100058,6 +100060,7 @@ GameObject:
   - component: {fileID: 2113045015}
   - component: {fileID: 2113045016}
   - component: {fileID: 2113045017}
+  - component: {fileID: 2113045018}
   m_Layer: 0
   m_Name: ///System
   m_TagString: Untagged
@@ -100145,6 +100148,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waveDuration: 180
   remainingTime: 0
+--- !u!114 &2113045018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113045012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 903448ac40aa27d459dced1cd7be505c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseHealth: 1000
+  currentHealth: 0
 --- !u!1 &2138288762
 GameObject:
   m_ObjectHideFlags: 0

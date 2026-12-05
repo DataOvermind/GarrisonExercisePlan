@@ -4,12 +4,14 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class NextWaveButtonUI : MonoBehaviour
-{
+{   
+    public static NextWaveButtonUI instance;
     Button nextWaveButton;
     RectTransform RectTransform ;
     bool isWaving = false;
     void Awake()
     {
+        instance = this;
         RectTransform = GetComponent<RectTransform>();
         nextWaveButton = GetComponent<Button>();
         RectTransform.anchoredPosition = new Vector2(0, 520);
@@ -36,14 +38,22 @@ public class NextWaveButtonUI : MonoBehaviour
         }
     }
 
-    void OnNextWaveButtonClicked()//开始下一波敌人，UI上移
+    void OnDestroy()
+    {
+        if(nextWaveButton != null)
+        {
+            nextWaveButton.onClick.RemoveListener(OnNextWaveButtonClicked);
+        }
+    }
+
+    public void OnNextWaveButtonClicked()//开始下一波敌人，UI上移
     {
         isWaving = true;
         WaveManager.Instance.StartNextWave();
        
     }
 
-    void ThisWaveOver()//当前波次结束，UI回原位
+    public void ThisWaveOver()//当前波次结束，UI回原位
     {
         isWaving = false;
     }

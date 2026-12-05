@@ -12,11 +12,12 @@ public class WaveManager :MonoBehaviour
 {
     public static WaveManager Instance ;//单例模式 
     public int totalWaves = 13;//总波数
-    public int currentWave { get; private set; }//当前波数
+    public int currentWave { get; private set; } //当前波数
     public int aliveCount{get; private set;}//当前存活敌人数量
 
     public event Action<int,int> OnWaveStart;//波数开始事件
     public event Action<int,int> OnWaveOver;//波数结束事件
+    public event Action<int> OnWaveTimeOver;//波数时间结束事件
     public event Action<int> OnAliveCountChanged;//存活敌人数量改变事件
 
     [Header("引用")]
@@ -31,7 +32,7 @@ public class WaveManager :MonoBehaviour
     
     [Header("怪物池")]         //本波可能出现的怪
     public EnemyParameter[] pool;   // 拖多个 EnemyDef 进来，空位会被跳过
-    public int maxCount = 200;  // 数量上限，防止单个怪过多
+    public int maxCount = 10000000;  // 数量上限，防止单个怪过多
 
     [Header("刷怪点规则")]
     public SpawnRule spawnRule = SpawnRule.All; // 默认全部
@@ -40,6 +41,8 @@ public class WaveManager :MonoBehaviour
     void Awake()
     {
         Instance = this;
+        currentWave = 1;
+        aliveCount = 0;
     }
 
 
@@ -63,8 +66,9 @@ public class WaveManager :MonoBehaviour
         OnAliveCountChanged?.Invoke(aliveCount);
     }//敌人生成时调用
 
-    public void OnEnemyRemoved()
-    {
+    public void OnEnemyRemoved(Enemy _enemy)
+    {   
+        currentWaveValue =currentWaveValue - _enemy.enemy.value; // 减少当前波次剩余价值
         if (aliveCount <= 0) return;                    // 已经是 0，忽略
         aliveCount--;
         OnAliveCountChanged?.Invoke(aliveCount);  
@@ -80,8 +84,14 @@ public class WaveManager :MonoBehaviour
 
     public void OnWaveFinished()
     {   
-        currentWave++;
+        NextWaveButtonUI.instance.ThisWaveOver();//下一波按钮下移
         OnWaveOver?.Invoke(currentWave, totalWaves);
+        currentWave++;
+    }
+
+    public void OnWaveTimeFinished()
+    {   
+        OnWaveTimeOver?.Invoke(aliveCount);
     }
 
 }

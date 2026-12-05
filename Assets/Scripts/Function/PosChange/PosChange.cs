@@ -27,7 +27,11 @@ public class PosChange : MonoBehaviour
     }
 
      void Update()
-    {
+    {   
+        
+        if (cam == null) cam = Camera.main;
+        if (tilemapPos == null) return;      // ← 没绑就什么都不做
+
         screenPos =Input.mousePosition;//接受鼠标坐标
         screenPos.z = -cam.transform.position.z;//保留z坐标，防报错
         worldPos =cam.ScreenToWorldPoint(screenPos);//世界坐标转换
