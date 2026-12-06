@@ -15,12 +15,16 @@ public class Tower : MonoBehaviour
     public FlowFieldManager flow;
     [Header("子弹引用")]
     public GameObject BulletPrefab;
-    [Header("建造花费")]
+    [Header("花费")]
     public int buildCost;
+    public int buyCost;
     [Header("属性")]
     public float fireGap;//射速
     public float fireCooldownTime;
-    
+    [Header("存量")]
+    public int number=0;
+
+
     public float turnSpeed;
     public float spriteOffset = 0;//定义炮塔贴图的正方向
     float _angle;
@@ -42,7 +46,8 @@ public class Tower : MonoBehaviour
     }
 
     void Start()
-    {
+    {   
+        number =0;
         fireCooldownTime =0;
         SwitchState(TowerState.Patrol);//开始默认巡逻状态
     }

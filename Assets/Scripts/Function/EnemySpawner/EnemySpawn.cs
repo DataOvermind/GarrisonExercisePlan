@@ -46,7 +46,7 @@ public class EnemySpawn : MonoBehaviour
         int budget=WaveManager.Instance.baseValue; // 默认预算
     
         if (WaveManager.Instance != null)  budget = WaveManager.Instance.GetWaveBudget(WaveManager.Instance.currentWave);
-        WaveManager.Instance.currentWaveValue = budget; // 更新当前波次剩余价值
+        
 
 
         List<EnemyParameter> list = BuildWave(budget,maxIndex);      // 按预算组出"这一波有哪些怪"
@@ -60,6 +60,11 @@ public class EnemySpawn : MonoBehaviour
 
         int sum = 0;                                // 统计实际总价值
         foreach (var e in list) sum += e.value;     // 累加
+        WaveManager.Instance.currentWaveValue = sum; // 更新当前波次剩余价值
+
+        Debug.Log($"[Spawner] 第{WaveManager.Instance.currentWave}波 "
+        + $"预算={budget} 组出={list.Count}只 实际价值={sum} "
+        + $"maxCount={WaveManager.Instance.maxCount}");
 
 
         StartCoroutine(SpawnRoutine(list));   // 启动刷怪协程
@@ -74,11 +79,9 @@ public class EnemySpawn : MonoBehaviour
 
         if (WaveManager.Instance.pool == null || WaveManager.Instance.pool.Length == 0)  return result;   //没配池子返回空列表，交给调用方处理
 
-        int guard  = 0; // 循环保护计数器
-
-        while (budget > 0 && result.Count < WaveManager.Instance.maxCount && guard++ < 500)
+        while (budget > 0 && result.Count < WaveManager.Instance.maxCount)
         {
-            // 条件依次是：还有钱 / 没超数量上限 / 没死循环
+            // 条件依次是：还有钱 / 没超数量上限
 
             EnemyParameter pick = WeightedPick(budget,maxIndex);   // 从"买得起"的怪里按权重抽一个
             if (pick == null) break;                           // 一个都买不起，结束

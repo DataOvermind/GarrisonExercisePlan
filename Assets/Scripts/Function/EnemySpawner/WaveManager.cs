@@ -12,8 +12,8 @@ public class WaveManager :MonoBehaviour
 {
     public static WaveManager Instance ;//单例模式 
     public int totalWaves = 13;//总波数
-    public int currentWave { get; private set; } //当前波数
-    public int aliveCount{get; private set;}//当前存活敌人数量
+    [field:SerializeField]public int currentWave { get; set; } //当前波数
+    [field:SerializeField]public int aliveCount{get; set;}//当前存活敌人数量
 
     public event Action<int,int> OnWaveStart;//波数开始事件
     public event Action<int,int> OnWaveOver;//波数结束事件

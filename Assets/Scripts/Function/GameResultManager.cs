@@ -7,10 +7,12 @@ public class GameResultManager : MonoBehaviour
     [Header("基地生命值")]
     public int baseHealth =100; // 基地的初始生命值
     public int currentHealth; // 当前生命值
+    public int LastWaveHealth;//上一波剩余生命值
 
     void Awake()
     {
         currentHealth = baseHealth; // 初始化当前生命值
+        LastWaveHealth =currentHealth;
     }
 
     void Start()
@@ -40,23 +42,25 @@ public class GameResultManager : MonoBehaviour
         {
             Debug.Log("当前波次敌人已全部消灭，波次结束，基地生命值：" + currentHealth);
             WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束
-           
+            LastWaveHealth =currentHealth;
         }
 
 
         if (currentHealth <= 0)
         {  
             WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束
+            LastWaveHealth =currentHealth;
         }
     }
 
     void HandleAliveCountChanged(int aliveCount)
     {
-        if (aliveCount <= 0)
+        if (aliveCount <= 0&&currentHealth == LastWaveHealth)
         {
             Debug.Log("当前波次敌人已全部消灭，完美作战，！！！！！波次结束，基地生命值：" + currentHealth);
             WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束
         }
+        LastWaveHealth =currentHealth;
     }
    
 
@@ -68,7 +72,8 @@ public class GameResultManager : MonoBehaviour
             currentHealth -= aliveCount; // 波次时间结束时，存活敌人数量扣除生命值
             Debug.Log("波次时间结束，存活敌人数量：" + aliveCount + "，基地生命值：" + currentHealth);
         }
-        WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束  
+        WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束 
+        LastWaveHealth =currentHealth; 
     }
    
 

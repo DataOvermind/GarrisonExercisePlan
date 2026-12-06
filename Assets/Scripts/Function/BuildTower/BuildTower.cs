@@ -4,7 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class BuildTower : MonoBehaviour
-{
+{   
+    public static BuildTower Instance;
+
     [Header("挂载")]
     public MapGrid _grid;
     public Camera _cam;
@@ -12,7 +14,13 @@ public class BuildTower : MonoBehaviour
     GameObject _selectedPrefab;     // 当前选中的塔 Prefab
     private Tower tower;
     int _nextId = 1;
-    
+    public Dictionary<GameObject, int> _stock = new Dictionary<GameObject, int>();
+
+    void Awake()
+    {
+        Instance =this;
+    }
+
     /// <summary>UI 按钮调这个：选中要建哪种塔</summary>
     public void SelectTower(GameObject prefab)
     {
@@ -41,11 +49,13 @@ public class BuildTower : MonoBehaviour
 
         int cost = tower.buildCost;
         if (Economy.Instance.currentCoins < cost)       { Tip($"金币不足（需要 {cost}）"); return false; }
+        if (StockOf(_selectedPrefab)<= 0) { Tip($" {tower.name} 已用完"); return false; }
 
         int id = _nextId++;
         if (!_grid.TryOccupy(cell.x, cell.y, id)) { Tip("格子被占用"); return false; }
 
         Economy.Instance.EconomyDecrease(cost);
+        _stock[_selectedPrefab]--; // 减少存量
 
         Vector3 pos = _grid.CellCenterToWorld(cell.x, cell.y);
         pos.z = 0f;
@@ -63,7 +73,23 @@ public class BuildTower : MonoBehaviour
         return _grid.WorldToCell(worldPos);//将世界坐标转换为格子坐标并返回
     }
 
-   
+    public void AddStock(GameObject prefab, int count)
+    {
+        if (prefab == null || count <= 0) return;// 参数非法 → 什么都不做
+        if (!_stock.ContainsKey(prefab))// 第一次接触这种塔
+        {
+            _stock[prefab] = 0;//库存从 0 开始
+        }
+        _stock[prefab] += count;// 库存增加
+    }
+
+    public int StockOf(GameObject prefab)// 返回这种塔当前有几座可建
+    {
+        if (prefab == null) return 0;
+        if (!_stock.TryGetValue(prefab, out int n)) return 0;
+        return n;// 返回库存
+    } 
+
     private void Tip(string msg)
     {
         Debug.Log(msg);

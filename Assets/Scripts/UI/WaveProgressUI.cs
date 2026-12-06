@@ -34,7 +34,7 @@ public class WaveProgressUI : MonoBehaviour
     void Update()
     {
         if (isWaving)
-        {
+        {   
             RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, Mathf.Lerp(RectTransform.anchoredPosition.y, 0, Time.deltaTime));
             //进度条下移，出现在屏幕中      
             fillImage.fillAmount = Mathf.Lerp(fillImage.fillAmount, 0, Time.deltaTime*5); //满进度条慢慢减少到0，表示波次进行中

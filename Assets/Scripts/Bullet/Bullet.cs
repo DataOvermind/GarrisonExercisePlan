@@ -8,6 +8,7 @@ public class Bullet : MonoBehaviour
     public float baseDamage;//基础伤害
     public float firingV;//飞行速度
     public float lifetime;//生命周期
+    public string attackEffect;
 
     [Header("特效")]
     public GameObject hitVfx;//命中特效
