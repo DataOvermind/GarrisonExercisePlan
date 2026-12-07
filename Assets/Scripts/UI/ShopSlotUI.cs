@@ -97,12 +97,28 @@ public class ShopSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         bool has = card != null;                     // 有没有牌
         icon.enabled = has;                          // 没牌就把图标藏起来
-        AttackDamageText.text = has ? card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().baseDamage.ToString() : "";    // 有牌显示塔伤害，没牌清空
-        AttackRateText.text =has ? card.towerPrefab.GetComponent<Tower>().fireGap.ToString():"";
-        AttackEffectText.text =has ? card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().attackEffect:"";
-        btn.interactable = has;// 没牌时按钮不可点
 
-         if (has)// 有牌才填剩下的内容
+
+        if (has && (card.towerPrefab == null
+         || card.towerPrefab.GetComponent<Tower>() == null
+         || card.towerPrefab.GetComponent<Tower>().BulletPrefab == null
+         || card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>() == null))
+{
+    Debug.LogWarning($"[Shop] 卡片「{card.cardName}」配置不完整，请检查塔/子弹 Prefab", this);
+}
+
+
+
+        if (!has)
+        {
+            if (AttackDamageText != null) AttackDamageText.text = "";
+            if (AttackRateText   != null) AttackRateText.text   = "";
+            if (AttackEffectText != null) AttackEffectText.text = "";
+            if (costText         != null) costText.text         = "";
+            return;
+        }
+        
+        if (has)// 有牌才填剩下的内容
         {
             icon.sprite = card.icon;// 填图标
             var proto = card.towerPrefab.GetComponent<Tower>();// 读价格
@@ -111,6 +127,13 @@ public class ShopSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         else
         {
             costText.text = "";// 清空价格
-        }                              
+        }            
+
+        AttackDamageText.text = has ? card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().baseDamage.ToString() : "";    // 有牌显示塔伤害，没牌清空
+        AttackRateText.text =has ? card.towerPrefab.GetComponent<Tower>().fireGap.ToString():"";
+        AttackEffectText.text =has ? card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().attackEffect:"";
+        btn.interactable = has;// 没牌时按钮不可点
+
+                          
     }
 }

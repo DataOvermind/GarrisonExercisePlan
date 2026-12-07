@@ -104,10 +104,18 @@ public class ShopManager : MonoBehaviour
     /// <summary>尝试升一级；钱不够返回 false</summary>
     public bool TryLevelUp() // 供升级按钮调用
     {
-        if (currentLevel >= levels.Length) return false; // 已经是最高级 不能再升
+        if (currentLevel >= levels.Length) // 已经是最高级 不能再升
+        {
+            Debug.Log("已经是最高级，不能再升本");
+            return false;// 金币不足 失败
+        }
 
         int cost = Cfg.levelUpCost; // 读当前等级配置里的升级费用
-        if (Economy.Instance.currentCoins < cost) return false;// 金币不足 失败
+        if (Economy.Instance.currentCoins < cost) 
+        {
+            Debug.Log(" 金币不足，升本失败");
+            return false;// 金币不足 失败
+        }
 
         Economy.Instance.EconomyDecrease(cost); // 扣金币
         currentLevel++;// 等级 +1
@@ -119,7 +127,11 @@ public class ShopManager : MonoBehaviour
      /// <summary>花钱刷新货架</summary>
     public bool TryRefresh()                          // 供刷新按钮调用
     {
-        if (Economy.Instance.currentCoins < refreshCost) return false;// 钱不够 → 失败
+        if (Economy.Instance.currentCoins < refreshCost)// 钱不够 → 失败
+        {
+            Debug.Log("金币不足，刷新失败");
+            return false;// 金币不足 失败
+        }
 
         Economy.Instance.EconomyDecrease(refreshCost); // 扣刷新费
         RollShop();// 重抽

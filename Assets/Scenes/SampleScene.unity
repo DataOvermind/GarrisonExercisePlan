@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 1449806}
   - component: {fileID: 1449805}
   - component: {fileID: 1449804}
+  - component: {fileID: 1449807}
   m_Layer: 5
   m_Name: ElectitcityTower2
   m_TagString: Untagged
@@ -243,6 +244,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1449802}
   m_CullTransparentMesh: 1
+--- !u!114 &1449807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: 71b1725c94e6b594382fd8868bb3d74e, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &8226511
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,6 +407,7 @@ GameObject:
   - component: {fileID: 28079381}
   - component: {fileID: 28079380}
   - component: {fileID: 28079379}
+  - component: {fileID: 28079382}
   m_Layer: 5
   m_Name: FireTower1
   m_TagString: Untagged
@@ -498,6 +517,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 28079377}
   m_CullTransparentMesh: 1
+--- !u!114 &28079382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 28079377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: c09cdaf58ed7c684d8f2326837632733, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &36524992
 GameObject:
   m_ObjectHideFlags: 0
@@ -509,6 +545,7 @@ GameObject:
   - component: {fileID: 36524993}
   - component: {fileID: 36524995}
   - component: {fileID: 36524994}
+  - component: {fileID: 36524996}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -555,7 +592,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -632,6 +669,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36524992}
   m_CullTransparentMesh: 1
+--- !u!114 &36524996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36524992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: 4362080fb9114bd4b8091322b6b9add8, type: 3}
 --- !u!1 &141918796
 GameObject:
   m_ObjectHideFlags: 0
@@ -643,6 +694,7 @@ GameObject:
   - component: {fileID: 141918797}
   - component: {fileID: 141918799}
   - component: {fileID: 141918798}
+  - component: {fileID: 141918800}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -689,7 +741,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -766,6 +818,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 141918796}
   m_CullTransparentMesh: 1
+--- !u!114 &141918800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141918796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: d150f54887fc5e542b9d08576c5fb0ad, type: 3}
 --- !u!1 &215166541
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,6 +843,7 @@ GameObject:
   - component: {fileID: 215166542}
   - component: {fileID: 215166544}
   - component: {fileID: 215166543}
+  - component: {fileID: 215166545}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -823,7 +890,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -900,6 +967,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 215166541}
   m_CullTransparentMesh: 1
+--- !u!114 &215166545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 215166541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: 71b1725c94e6b594382fd8868bb3d74e, type: 3}
 --- !u!1 &221916801
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,6 +993,7 @@ GameObject:
   - component: {fileID: 221916805}
   - component: {fileID: 221916804}
   - component: {fileID: 221916803}
+  - component: {fileID: 221916806}
   m_Layer: 5
   m_Name: ForstTower3
   m_TagString: Untagged
@@ -1021,6 +1103,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 221916801}
   m_CullTransparentMesh: 1
+--- !u!114 &221916806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 221916801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: fe6186bd306b7244ab7ba3113300d022, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &270778048
 GameObject:
   m_ObjectHideFlags: 0
@@ -1107,6 +1206,7 @@ GameObject:
   - component: {fileID: 279417101}
   - component: {fileID: 279417103}
   - component: {fileID: 279417102}
+  - component: {fileID: 279417104}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1153,7 +1253,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1230,6 +1330,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279417100}
   m_CullTransparentMesh: 1
+--- !u!114 &279417104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279417100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: c09cdaf58ed7c684d8f2326837632733, type: 3}
 --- !u!1 &332563870
 GameObject:
   m_ObjectHideFlags: 0
@@ -1393,7 +1507,9 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1776663452}
+  - {fileID: 413535133}
   m_Father: {fileID: 1835881057}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1525,8 +1641,9 @@ GameObject:
   - component: {fileID: 411453759}
   - component: {fileID: 411453761}
   - component: {fileID: 411453760}
+  - component: {fileID: 411453762}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Tower3Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1571,7 +1688,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1648,6 +1765,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 411453758}
   m_CullTransparentMesh: 1
+--- !u!114 &411453762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411453758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
 --- !u!1 &413535132
 GameObject:
   m_ObjectHideFlags: 0
@@ -1675,17 +1806,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413535132}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2036372862}
-  m_Father: {fileID: 984452960}
+  m_Father: {fileID: 349676381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 9, y: -312}
+  m_AnchoredPosition: {x: -2, y: 90.497925}
   m_SizeDelta: {x: 203.8229, y: 82.6693}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &413535134
@@ -1794,6 +1925,7 @@ GameObject:
   - component: {fileID: 426231818}
   - component: {fileID: 426231817}
   - component: {fileID: 426231816}
+  - component: {fileID: 426231819}
   m_Layer: 5
   m_Name: HidePanel
   m_TagString: Untagged
@@ -1818,7 +1950,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5, y: -249}
+  m_AnchoredPosition: {x: -5, y: -230}
   m_SizeDelta: {x: 90, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &426231816
@@ -1903,6 +2035,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 426231814}
   m_CullTransparentMesh: 1
+--- !u!114 &426231819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 426231814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f48e77b9f764c5f4ab862dc4dab150c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  RectTransform: {fileID: 984452960}
 --- !u!1 &430011614
 GameObject:
   m_ObjectHideFlags: 0
@@ -2059,6 +2204,7 @@ GameObject:
   - component: {fileID: 436394344}
   - component: {fileID: 436394343}
   - component: {fileID: 436394342}
+  - component: {fileID: 436394345}
   m_Layer: 5
   m_Name: FireTower3
   m_TagString: Untagged
@@ -2168,6 +2314,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 436394340}
   m_CullTransparentMesh: 1
+--- !u!114 &436394345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436394340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: 0a630d4b0b21826408fdcd6a4499db31, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &484971767
 GameObject:
   m_ObjectHideFlags: 0
@@ -2180,6 +2343,7 @@ GameObject:
   - component: {fileID: 484971771}
   - component: {fileID: 484971770}
   - component: {fileID: 484971769}
+  - component: {fileID: 484971772}
   m_Layer: 5
   m_Name: ForstTower2
   m_TagString: Untagged
@@ -2289,6 +2453,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 484971767}
   m_CullTransparentMesh: 1
+--- !u!114 &484971772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 484971767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: 4362080fb9114bd4b8091322b6b9add8, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2907,6 +3088,7 @@ GameObject:
   - component: {fileID: 684208226}
   - component: {fileID: 684208225}
   - component: {fileID: 684208224}
+  - component: {fileID: 684208227}
   m_Layer: 5
   m_Name: ForstTower1
   m_TagString: Untagged
@@ -3016,6 +3198,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 684208222}
   m_CullTransparentMesh: 1
+--- !u!114 &684208227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 684208222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: 25d0911fe5f01dd44bf016c5b8de0783, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &692132210
 GameObject:
   m_ObjectHideFlags: 0
@@ -3236,6 +3435,7 @@ GameObject:
   - component: {fileID: 717801578}
   - component: {fileID: 717801580}
   - component: {fileID: 717801579}
+  - component: {fileID: 717801581}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3282,7 +3482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3359,6 +3559,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 717801577}
   m_CullTransparentMesh: 1
+--- !u!114 &717801581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717801577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: 25d0911fe5f01dd44bf016c5b8de0783, type: 3}
 --- !u!1 &742923639
 GameObject:
   m_ObjectHideFlags: 0
@@ -3781,6 +3995,7 @@ GameObject:
   - component: {fileID: 882847182}
   - component: {fileID: 882847184}
   - component: {fileID: 882847183}
+  - component: {fileID: 882847185}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3827,7 +4042,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3904,6 +4119,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 882847181}
   m_CullTransparentMesh: 1
+--- !u!114 &882847185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 882847181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: 4457ff5c23e362145b230ba37f8f1acb, type: 3}
 --- !u!1 &984452959
 GameObject:
   m_ObjectHideFlags: 0
@@ -3939,7 +4168,6 @@ RectTransform:
   - {fileID: 430011615}
   - {fileID: 426231815}
   - {fileID: 1501340518}
-  - {fileID: 413535133}
   m_Father: {fileID: 1396879330}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4251,6 +4479,7 @@ GameObject:
   - component: {fileID: 1052860299}
   - component: {fileID: 1052860301}
   - component: {fileID: 1052860300}
+  - component: {fileID: 1052860302}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4297,7 +4526,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4374,6 +4603,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1052860298}
   m_CullTransparentMesh: 1
+--- !u!114 &1052860302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052860298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: 63d48232ce32c0841bc1e1656709c3a5, type: 3}
 --- !u!1 &1075658307
 GameObject:
   m_ObjectHideFlags: 0
@@ -5195,8 +5438,9 @@ GameObject:
   - component: {fileID: 1421339041}
   - component: {fileID: 1421339043}
   - component: {fileID: 1421339042}
+  - component: {fileID: 1421339044}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Tower1Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5241,7 +5485,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5318,6 +5562,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1421339040}
   m_CullTransparentMesh: 1
+--- !u!114 &1421339044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1421339040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 3445651254401892112, guid: 5507af50b7db45d49ad2d27b41044c34, type: 3}
 --- !u!1 &1424485349
 GameObject:
   m_ObjectHideFlags: 0
@@ -5330,6 +5588,7 @@ GameObject:
   - component: {fileID: 1424485353}
   - component: {fileID: 1424485352}
   - component: {fileID: 1424485351}
+  - component: {fileID: 1424485354}
   m_Layer: 5
   m_Name: FireTower2
   m_TagString: Untagged
@@ -5439,6 +5698,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1424485349}
   m_CullTransparentMesh: 1
+--- !u!114 &1424485354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1424485349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: d150f54887fc5e542b9d08576c5fb0ad, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1429927697
 GameObject:
   m_ObjectHideFlags: 0
@@ -5729,6 +6005,7 @@ GameObject:
   - component: {fileID: 1435644792}
   - component: {fileID: 1435644791}
   - component: {fileID: 1435644790}
+  - component: {fileID: 1435644793}
   m_Layer: 5
   m_Name: ElectitcityTower1
   m_TagString: Untagged
@@ -5838,6 +6115,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435644788}
   m_CullTransparentMesh: 1
+--- !u!114 &1435644793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435644788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: 63d48232ce32c0841bc1e1656709c3a5, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1447296354
 GameObject:
   m_ObjectHideFlags: 0
@@ -98199,6 +98493,7 @@ GameObject:
   - component: {fileID: 1529503568}
   - component: {fileID: 1529503570}
   - component: {fileID: 1529503569}
+  - component: {fileID: 1529503571}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -98245,7 +98540,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -98322,6 +98617,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1529503567}
   m_CullTransparentMesh: 1
+--- !u!114 &1529503571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529503567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: fe6186bd306b7244ab7ba3113300d022, type: 3}
 --- !u!1 &1599766993
 GameObject:
   m_ObjectHideFlags: 0
@@ -98932,8 +99241,9 @@ GameObject:
   - component: {fileID: 1701202105}
   - component: {fileID: 1701202107}
   - component: {fileID: 1701202106}
+  - component: {fileID: 1701202108}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Tower2Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98978,7 +99288,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -99055,6 +99365,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1701202104}
   m_CullTransparentMesh: 1
+--- !u!114 &1701202108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1701202104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 290227154541107485, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
 --- !u!1 &1706754811
 GameObject:
   m_ObjectHideFlags: 0
@@ -99067,7 +99391,7 @@ GameObject:
   - component: {fileID: 1706754814}
   - component: {fileID: 1706754813}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: LevelText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99201,8 +99525,9 @@ GameObject:
   - component: {fileID: 1776663455}
   - component: {fileID: 1776663454}
   - component: {fileID: 1776663453}
+  - component: {fileID: 1776663456}
   m_Layer: 5
-  m_Name: Button
+  m_Name: LevelUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99215,17 +99540,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1776663451}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1706754812}
-  m_Father: {fileID: 1835881057}
+  m_Father: {fileID: 349676381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 13, y: -451}
+  m_AnchoredPosition: {x: 2, y: -48.502075}
   m_SizeDelta: {x: 160, y: 160.4397}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1776663453
@@ -99310,6 +99635,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1776663451}
   m_CullTransparentMesh: 1
+--- !u!114 &1776663456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1776663451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4089c5d3eecee9449965a82a50e1fc73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 1706754813}
 --- !u!1 &1819914754
 GameObject:
   m_ObjectHideFlags: 0
@@ -99473,7 +99811,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 349676381}
-  - {fileID: 1776663452}
   m_Father: {fileID: 984452960}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -99493,6 +99830,7 @@ GameObject:
   - component: {fileID: 1884463549}
   - component: {fileID: 1884463548}
   - component: {fileID: 1884463547}
+  - component: {fileID: 1884463550}
   m_Layer: 5
   m_Name: ElectitcityTower3
   m_TagString: Untagged
@@ -99602,6 +99940,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1884463545}
   m_CullTransparentMesh: 1
+--- !u!114 &1884463550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884463545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: 4457ff5c23e362145b230ba37f8f1acb, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1904910867
 GameObject:
   m_ObjectHideFlags: 0
@@ -99956,6 +100311,7 @@ GameObject:
   - component: {fileID: 2019831685}
   - component: {fileID: 2019831687}
   - component: {fileID: 2019831686}
+  - component: {fileID: 2019831688}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -100002,7 +100358,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0000
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -100079,6 +100435,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2019831684}
   m_CullTransparentMesh: 1
+--- !u!114 &2019831688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019831684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc10e7e4c9f37b4087b3ca2d0a1e887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: {fileID: 0}
+  prefab: {fileID: 832862325560355986, guid: 0a630d4b0b21826408fdcd6a4499db31, type: 3}
 --- !u!1 &2036372861
 GameObject:
   m_ObjectHideFlags: 0
@@ -100264,6 +100634,7 @@ GameObject:
   - component: {fileID: 2101116162}
   - component: {fileID: 2101116161}
   - component: {fileID: 2101116160}
+  - component: {fileID: 2101116163}
   m_Layer: 5
   m_Name: Tower3
   m_TagString: Untagged
@@ -100373,6 +100744,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2101116158}
   m_CullTransparentMesh: 1
+--- !u!114 &2101116163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101116158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d48e8e31de3d244a692bf15b1e77f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  builder: {fileID: 2113045015}
+  towerPrefab: {fileID: 832862325560355986, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
+  highlight: {fileID: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 0.4}
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2113045012
 GameObject:
   m_ObjectHideFlags: 0
@@ -100407,7 +100795,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bbdad4fb7c9ede488c79bf35d70c4c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseCoins: 150
+  baseCoins: 10000
 --- !u!4 &2113045014
 Transform:
   m_ObjectHideFlags: 0
@@ -100475,7 +100863,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308c8518996a81841b3ace993cd64b8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waveDuration: 180
+  waveDuration: 60
   remainingTime: 0
 --- !u!114 &2113045018
 MonoBehaviour:
@@ -100514,7 +100902,57 @@ MonoBehaviour:
     towerPrefab: {fileID: 290227154541107485, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
     icon: {fileID: 21300000, guid: 8e917c5ab0dab3a43a15a3764b0e109a, type: 3}
     tier: 1
-    weight: 10
+    weight: 5
+  - cardName: tower3
+    towerPrefab: {fileID: 832862325560355986, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
+    icon: {fileID: 21300000, guid: 7689c79b5b9aef044b16f14e2c3a2171, type: 3}
+    tier: 2
+    weight: 2
+  - cardName: forsttower1
+    towerPrefab: {fileID: 832862325560355986, guid: 25d0911fe5f01dd44bf016c5b8de0783, type: 3}
+    icon: {fileID: 21300000, guid: 78775895cba4d294dbd4531a2a2770a5, type: 3}
+    tier: 0
+    weight: 9
+  - cardName: forsttower2
+    towerPrefab: {fileID: 832862325560355986, guid: 4362080fb9114bd4b8091322b6b9add8, type: 3}
+    icon: {fileID: 21300000, guid: 05220a54119bce34f8ba22304599126a, type: 3}
+    tier: 1
+    weight: 4
+  - cardName: forsttower3
+    towerPrefab: {fileID: 832862325560355986, guid: fe6186bd306b7244ab7ba3113300d022, type: 3}
+    icon: {fileID: 21300000, guid: ded799e806ad7c64eac23b93bfe449e1, type: 3}
+    tier: 2
+    weight: 2
+  - cardName: firetower1
+    towerPrefab: {fileID: 832862325560355986, guid: c09cdaf58ed7c684d8f2326837632733, type: 3}
+    icon: {fileID: 21300000, guid: e7ce3b3a7352f7548800d4f4395704c4, type: 3}
+    tier: 0
+    weight: 9
+  - cardName: firetower2
+    towerPrefab: {fileID: 832862325560355986, guid: d150f54887fc5e542b9d08576c5fb0ad, type: 3}
+    icon: {fileID: 21300000, guid: 3b3f3dadab8795f46af97b95606e5895, type: 3}
+    tier: 1
+    weight: 4
+  - cardName: firetower3
+    towerPrefab: {fileID: 832862325560355986, guid: 0a630d4b0b21826408fdcd6a4499db31, type: 3}
+    icon: {fileID: 21300000, guid: 70933365be82241489d380646e9bd1f5, type: 3}
+    tier: 2
+    weight: 2
+  - cardName: electitcitytower1
+    towerPrefab: {fileID: 832862325560355986, guid: 63d48232ce32c0841bc1e1656709c3a5, type: 3}
+    icon: {fileID: 21300000, guid: 3bc47221a242c0b469e51d3e78cb0903, type: 3}
+    tier: 0
+    weight: 9
+  - cardName: electitcitytower2
+    towerPrefab: {fileID: 832862325560355986, guid: 71b1725c94e6b594382fd8868bb3d74e, type: 3}
+    icon: {fileID: 21300000, guid: 84a75025f5d198444b5fda76fdabd34f, type: 3}
+    tier: 1
+    weight: 4
+  - cardName: electitcitytower3
+    towerPrefab: {fileID: 832862325560355986, guid: 4457ff5c23e362145b230ba37f8f1acb, type: 3}
+    icon: {fileID: 21300000, guid: 3b2b54939d817944981b51b90f76486b, type: 3}
+    tier: 2
+    weight: 2
   levels:
   - level: 1
     levelUpCost: 100
@@ -100531,18 +100969,18 @@ MonoBehaviour:
     levelUpCost: 100
     shopSlots: 3
     tierWeights:
-    - 100
+    - 90
     - 60
     - 5
   - level: 4
     levelUpCost: 100
     shopSlots: 3
     tierWeights:
-    - 95
+    - 50
     - 70
     - 15
   currentLevel: 1
-  refreshCost: 50
+  refreshCost: 1
 --- !u!1 &2138288762
 GameObject:
   m_ObjectHideFlags: 0
@@ -100618,7 +101056,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2138288762}
   m_CullTransparentMesh: 1
---- !u!1001 &7883493096941460996
+--- !u!1001 &735779310345618710
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -100626,55 +101064,51 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 290227154541107485, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 832862325560355986, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_Name
-      value: tower_cannon_l1
+      value: towerText
       objectReference: {fileID: 0}
-    - target: {fileID: 6937332808513745506, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 2772010432837117347, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: flow
       value: 
       objectReference: {fileID: 1378076034}
-    - target: {fileID: 6937332808513745506, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
-      propertyPath: buildCost
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 46.5
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 46.55
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7058559062961633429, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+    - target: {fileID: 8017419271177413522, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
@@ -100682,7 +101116,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9b191ae3c18010d4db240c47445f41c1, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: bba92ab0f68eb584e97e27b02c126d3c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -100691,6 +101125,6 @@ SceneRoots:
   - {fileID: 1378076031}
   - {fileID: 2113045014}
   - {fileID: 990238432}
-  - {fileID: 7883493096941460996}
+  - {fileID: 735779310345618710}
   - {fileID: 1396879330}
   - {fileID: 745894549}
