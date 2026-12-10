@@ -11,17 +11,62 @@ public class BuildTower : MonoBehaviour
     public MapGrid _grid;
     public Camera _cam;
     
-    GameObject _selectedPrefab;     // 当前选中的塔 Prefab
-    private Tower tower;
+    public GameObject _selectedPrefab;     // 当前选中的塔 Prefab
+    public Tower tower;
     int _nextId = 1;
     public Dictionary<GameObject, int> _stock = new Dictionary<GameObject, int>();
+
+    bool isFocusing =false;
 
     void Awake()
     {
         Instance =this;
     }
 
-    /// <summary>UI 按钮调这个：选中要建哪种塔</summary>
+   
+    
+     void Update()
+    {
+        //if (_selectedPrefab == null || tower == null) return;                  // 没选塔
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;  // 点在 UI 上
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            var Mousecell = MouseToCell();
+            if (_grid._cells[Mousecell.x,Mousecell.y].towerId >= 0&&_grid._cells[Mousecell.x,Mousecell.y].baseplot.buildAble)
+            {
+                Vector3 sp = Input.mousePosition;
+                sp.z = -_cam.transform.position.z;
+                Vector2 world = _cam.ScreenToWorldPoint(sp);
+
+                Collider2D hit = Physics2D.OverlapPoint(world);      // 查鼠标位置上的碰撞体
+                Tower tower = (hit != null) ? hit.GetComponent<Tower>() : null;
+
+                if (hit != null)
+                {
+                    TowerUI.Instance?.Select(tower); 
+                    isFocusing = true;
+                    _selectedPrefab = null;
+                } 
+                return;
+            }
+
+            if(isFocusing&&_grid._cells[Mousecell.x,Mousecell.y].towerId < 0)
+            {
+                TowerUI.Instance.Deselect();
+                isFocusing =false;
+                return ;
+            }
+            
+            if (_selectedPrefab != null ) TryBuild(Mousecell);
+            
+
+        }
+
+        
+    }
+
+     /// <summary>UI 按钮调这个：选中要建哪种塔</summary>
     public void SelectTower(GameObject prefab)
     {
         _selectedPrefab = prefab;
@@ -31,15 +76,6 @@ public class BuildTower : MonoBehaviour
             Debug.LogWarning($"[Build] {prefab.name} 上没有 Tower 组件", this);
 
         Tip(prefab == null ? "取消选择" : $"选中 {prefab.name}");
-    }
-    
-     void Update()
-    {
-        if (_selectedPrefab == null || tower == null) return;                  // 没选塔
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;  // 点在 UI 上
-
-        if (Input.GetMouseButtonDown(0))
-            TryBuild(MouseToCell());
     }
 
     bool TryBuild(Vector2Int cell)
@@ -62,6 +98,8 @@ public class BuildTower : MonoBehaviour
         Instantiate(_selectedPrefab, pos, Quaternion.identity);
 
         Tip($"建成，花费 {cost}，剩余 {Economy.Instance.currentCoins}");
+        _selectedPrefab =null;
+        RangeIndicator.Instance.Hide();
         return true;
     }
 

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class StartPanelUI : MonoBehaviour
+public class StartGameUI : MonoBehaviour
 {
     public Button startButton;
     public string gameSceneName = "Level01";     // 目标场景名

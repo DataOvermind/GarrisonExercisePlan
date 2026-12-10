@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class LevelUpUIUI : MonoBehaviour
+public class LevelUpUI : MonoBehaviour
 {
    Button button;
    public TextMeshProUGUI label;//拖文本显示UI

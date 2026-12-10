@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TowerSelectButton : MonoBehaviour
+public class TowerSelectButtonUI : MonoBehaviour
 {
     public BuildTower builder;       // 拖场景里的 BuildTower
     public GameObject towerPrefab;   // 这个按钮对应哪种塔

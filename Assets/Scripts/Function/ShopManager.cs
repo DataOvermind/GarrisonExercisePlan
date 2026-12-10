@@ -41,6 +41,14 @@ public class ShopManager : MonoBehaviour
 
     LevelConfig Cfg => levels[Mathf.Clamp(currentLevel - 1, 0, levels.Length - 1)];
 
+
+    void Start()
+    {
+        RollShop();
+    }
+
+
+
      // ---------------- 抽取 ----------------
     public void RollShop()
     {

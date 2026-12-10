@@ -55,6 +55,7 @@ public class WaveManager :MonoBehaviour
        
         aliveCount = 0;
         OnWaveStart?.Invoke(currentWave, totalWaves);
+        Debug.Log($"当前第 { currentWave } 波");
 
         spawner.SpawnWave();                              // ← 关键：真正开始
     }

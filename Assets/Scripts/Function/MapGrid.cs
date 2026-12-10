@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>单格的运行时数据。struct：连续内存、零 GC、可整块复制。</summary>
-struct PlotData
+public struct PlotData
 {
     public BasePlot baseplot;
     public int towerId;
@@ -23,7 +23,7 @@ public class MapGrid : MonoBehaviour
     [Header("绘制层")]
     public Tilemap tilemap;
 
-    private PlotData[,] _cells;//用于存储所有格子数据
+    public PlotData[,] _cells;//用于存储所有格子数据
 
     /// <summary>格子内容变化时触发，参数是 (x, y)。寻路/UI/存档订阅它，而不是互相直接引用。</summary>
     public event Action<int,int> PlotChange;//只能 += 订阅、-= 取消，不能从外部直接调用它

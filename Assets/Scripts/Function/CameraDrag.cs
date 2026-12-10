@@ -8,6 +8,7 @@ public class CameraDrag : MonoBehaviour
 
     [Header("引用")]
     public Camera cam;
+    
 
     [Header("拖动")]
     public DragButton dragButton = DragButton.Right;
@@ -29,6 +30,8 @@ public class CameraDrag : MonoBehaviour
     Vector3 _startCamPos;
     bool _pressed;
     float _targetSize;
+    Vector3 _focusTarget;// 聚焦目标位置
+    bool _focusing;// 是否正在聚焦
 
     int Btn => (int)dragButton;
 
@@ -44,6 +47,7 @@ public class CameraDrag : MonoBehaviour
     {
         HandleDrag();
         HandleZoom();
+        HandleFocus();
     }
 
     void HandleDrag()
@@ -106,6 +110,35 @@ public class CameraDrag : MonoBehaviour
 
         Vector3 after = ScreenToWorld(Input.mousePosition);
         transform.position += before - after;      // 补偿，让鼠标下的点留在原地
+    }
+
+    void HandleFocus()
+    {
+        if (!_focusing) return;                       // 没在聚焦
+
+        if (_pressed)                                 // 玩家按下了拖动键 → 放弃聚焦
+        {
+            _focusing = false;
+            return;
+        }
+
+        transform.position = Vector3.Lerp(transform.position,_focusTarget,1f - Mathf.Exp(-8f * Time.deltaTime));   // 帧率无关的平滑
+
+        if (Vector3.Distance(transform.position, _focusTarget) < 0.01f)
+        {
+            transform.position = _focusTarget;        // 到位就吸附
+            _focusing = false;
+        }
+    }
+
+        /// <summary>把相机平滑移到某个世界坐标</summary>
+    public void FocusOn(Vector3 worldPos, float zoomTo = 0f)
+    {
+        _focusTarget = new Vector3(worldPos.x, worldPos.y, transform.position.z);
+        _focusing = true;
+
+        if (zoomTo > 0f)                   // 传了缩放值就顺便拉近
+            _targetSize = Mathf.Clamp(zoomTo, minSize, maxSize);
     }
 
     Vector3 ScreenToWorld(Vector3 screen)

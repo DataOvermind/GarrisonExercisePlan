@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8017419271177413522}
   - component: {fileID: 2687078199905149797}
   - component: {fileID: 2772010432837117347}
+  - component: {fileID: 7504003531159886723}
   m_Layer: 3
   m_Name: frosttower2
   m_TagString: Untagged
@@ -112,6 +113,41 @@ MonoBehaviour:
   number: 0
   turnSpeed: 3
   spriteOffset: 0
+--- !u!58 &7504003531159886723
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832862325560355986}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.22
 --- !u!1 &4362166043970001880
 GameObject:
   m_ObjectHideFlags: 0
