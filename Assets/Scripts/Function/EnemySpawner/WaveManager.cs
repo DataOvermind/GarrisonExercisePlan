@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum SpawnRule
@@ -56,6 +57,8 @@ public class WaveManager :MonoBehaviour
         aliveCount = 0;
         OnWaveStart?.Invoke(currentWave, totalWaves);
         Debug.Log($"当前第 { currentWave } 波");
+        spawner.gapBetweenEnemies =5f;
+        spawner.gapBetweenPoints =5f;
 
         spawner.SpawnWave();                              // ← 关键：真正开始
     }
@@ -85,6 +88,8 @@ public class WaveManager :MonoBehaviour
 
     public void OnWaveFinished()
     {   
+        // List<EnemyParameter> list = new List<EnemyParameter>();
+        // StopCoroutine(spawner.SpawnRoutine(list));
         NextWaveButtonUI.instance.ThisWaveOver();//下一波按钮下移
         OnWaveOver?.Invoke(currentWave, totalWaves);
         currentWave++;

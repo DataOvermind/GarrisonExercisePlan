@@ -20,6 +20,13 @@ public class TowerSelectButtonUI : MonoBehaviour
     void OnClick()
     {
         if (builder == null || towerPrefab == null) return;
-        builder.SelectTower(towerPrefab);        // ← 把"图纸"交给施工队
+        if(!BuildTower.Instance._stock.ContainsKey(towerPrefab)||BuildTower.Instance._stock[towerPrefab]==0)return;
+        if (BuildTower.Instance._selectedPrefab ==towerPrefab)
+        {
+            builder.SelectTower(null);
+            RangeIndicator.Instance.Hide();
+            return;
+        }
+        builder.SelectTower(towerPrefab);// ← 把"图纸"交给施工队
     }
 }

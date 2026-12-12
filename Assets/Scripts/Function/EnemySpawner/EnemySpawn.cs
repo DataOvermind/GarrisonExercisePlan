@@ -9,15 +9,21 @@ public class EnemySpawn : MonoBehaviour
     public MapGrid grid;                            // 地图，用来读刷怪点、算格心坐标
     public GameObject enemyPrefab;                  // 敌人模板（必须是 Project 里的 Prefab 资产）
     [Header("节奏")]
-    public float gapBetweenEnemies = 1f;         // 同一个点连续刷怪的间隔（秒）
-    public float gapBetweenPoints  = 0.15f;          // 两个刷怪点之间的间隔（秒）
+    public float gapBetweenEnemies = 5f;         // 同一个点连续刷怪的间隔（秒）
+    public float gapBetweenPoints  = 5f;          // 两个刷怪点之间的间隔（秒）
+    public float gapDown =0.4f;//每次生成gap减少的时间
     [Header("解锁节奏")]
     public int startMaxIndex = 0;      // 第 1 波能用到第几个（0 = 只有第一个）
     public int wavesPerUnlock = 2;     // 每 2 波解锁一个新怪
 
-        void Start()
+    void Start()
     {
         SortPool();  // 按价值升序,排序怪物池，保证"下标越大越强"
+    }
+
+    void Update()
+    {
+
     }
 
     void SortPool()
@@ -42,10 +48,9 @@ public class EnemySpawn : MonoBehaviour
     /// <summary>外部调这个来开一波</summary>
     public void SpawnWave()
     {   
-        int maxIndex = GetMaxIndex(WaveManager.Instance.currentWave);
-        int budget=WaveManager.Instance.baseValue; // 默认预算
+        int maxIndex = GetMaxIndex(WaveManager.Instance.currentWave);//波次下标
     
-        if (WaveManager.Instance != null)  budget = WaveManager.Instance.GetWaveBudget(WaveManager.Instance.currentWave);
+        int budget = WaveManager.Instance.GetWaveBudget(WaveManager.Instance.currentWave);//预算价值
         
 
 
@@ -123,7 +128,7 @@ public class EnemySpawn : MonoBehaviour
     }
 
     // ---------------- 刷怪 ----------------
-    IEnumerator SpawnRoutine( List<EnemyParameter> list)
+    public IEnumerator SpawnRoutine( List<EnemyParameter> list)
     {
         List<Vector2Int> points = PickPoints(); // 按规则挑刷怪点
 
@@ -144,9 +149,12 @@ public class EnemySpawn : MonoBehaviour
             {
                 SpawnOne(p, list[index]);           // 在第 p 个点刷第 index 只怪
                 index++;                            // 指针后移
+                gapBetweenEnemies -= gapDown;
+                gapBetweenEnemies = Mathf.Clamp(gapBetweenEnemies,0.1f,5f);
                 yield return new WaitForSeconds(gapBetweenEnemies);   // 间隔
             }
-
+            gapBetweenPoints -=gapDown;
+            gapBetweenPoints = Mathf.Clamp(gapBetweenPoints,0.1f,5f);
             yield return new WaitForSeconds(gapBetweenPoints);        // 换点前多等一会
         }
     }

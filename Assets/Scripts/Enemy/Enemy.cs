@@ -9,6 +9,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {  
     public EnemyParameter enemy;      // 这一只怪属于哪种类型（运行时由 Init 赋值）
+    public EnemyStatus status;
     CircleCollider2D _col;      // 缓存碰撞体，避免每次 GetComponent
    
     public float currentHp;
@@ -29,7 +30,9 @@ public class Enemy : MonoBehaviour
     {
         sr =GetComponent<SpriteRenderer>();//取渲染器
         if(sr != null)originColor =sr.color;
-         _col = GetComponent<CircleCollider2D>(); 
+        _col = GetComponent<CircleCollider2D>(); 
+        status =GetComponent<EnemyStatus>();
+
     }
 
     void Update()
@@ -87,7 +90,7 @@ public class Enemy : MonoBehaviour
             _smoothDir = Vector2.zero;
 
         //  期望速度
-        Vector2 wantSpeed = _smoothDir.normalized * enemy.maxSpeed;
+        Vector2 wantSpeed = _smoothDir.normalized * enemy.maxSpeed*status._slowScale;
 
         if(wantSpeed.sqrMagnitude<1e-6f) _velocity =Vector2.MoveTowards(_velocity,Vector2.zero,enemy.maxForce*Time.deltaTime);//速度太小就刹车
         else  _velocity += Vector2.ClampMagnitude(wantSpeed - _velocity, enemy.maxForce * Time.deltaTime);//将速度慢慢转换成期望速度
@@ -116,9 +119,9 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float damage)
     {
         if(_isDead)return ;//已经死亡就直接返回
-        currentHp -=damage;
+        currentHp -=damage*status._vulnScale;
 
-        // 先停掉上一次闪红，再开新的 → 永远只有一个 Flash 在跑
+        // 闪红反馈
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(HurtFlash());
 

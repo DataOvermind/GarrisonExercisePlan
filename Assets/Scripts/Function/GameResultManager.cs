@@ -55,7 +55,7 @@ public class GameResultManager : MonoBehaviour
 
     void HandleAliveCountChanged(int aliveCount)
     {
-        if (aliveCount <= 0&&currentHealth == LastWaveHealth)
+        if (aliveCount <= 0&&currentHealth == LastWaveHealth&&WaveManager.Instance.currentWaveValue<=0)
         {
             Debug.Log("当前波次敌人已全部消灭，完美作战，！！！！！波次结束，基地生命值：" + currentHealth);
             WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束

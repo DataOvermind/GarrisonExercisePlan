@@ -9,6 +9,9 @@ public class Bullet : MonoBehaviour
     public float firingV;//飞行速度
     public float lifetime;//生命周期
     public string attackEffect;
+    [Header("附着")]
+    public AttachConfig attach;
+    [Range(1, 3)] public int attachLevel = 1;  
 
     [Header("特效")]
     public GameObject hitVfx;//命中特效
@@ -48,9 +51,17 @@ public class Bullet : MonoBehaviour
     {
         if(isHited)return;// 已经命中过，直接忽略
 
-        Enemy enemy = other.GetComponent<Enemy>();
+        Enemy enemy = other.GetComponent<Enemy>();//获取碰撞的敌人的组件
         if(enemy ==null)return;
         enemy.TakeDamage(baseDamage);//敌人扣血
+
+        if(attach.type!=AttachType.None)
+        {
+            var status = enemy.GetComponent<EnemyStatus>();
+            status.Apply(attach, attachLevel);//把附着给敌人
+        }
+
+
         isHited =true;
         if(hitVfx !=null)Instantiate(hitVfx, transform.position, Quaternion.identity);
         // 在子弹当前位置生成一个独立的特效物体;

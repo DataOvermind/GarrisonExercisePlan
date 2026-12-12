@@ -137,7 +137,20 @@ MonoBehaviour:
   baseDamage: 20
   firingV: 25
   lifetime: 3
-  hitVfx: {fileID: 0}
+  attackEffect: "\u9020\u6210\u4E2D\u91CF\u7269\u7406\u4F24\u5BB3"
+  attach:
+    type: 0
+    level1:
+      value: 1
+      duration: 3
+    level2:
+      value: 1
+      duration: 3
+    level3:
+      value: 1
+      duration: 3
+  attachLevel: 2
+  hitVfx: {fileID: 1567641621474443637, guid: e9555a1902700374da63efcf04246bd5, type: 3}
 --- !u!50 &5754328185977903723
 Rigidbody2D:
   serializedVersion: 4
