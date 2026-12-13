@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Level01.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/GameOver.unity
+    guid: 3f637c07ffedaa94bb2450ad7601caf3
   m_configObjects: {}

@@ -1,16 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameResultManager : MonoBehaviour
-{
+{   
+    public static GameResultManager Instance ;
+    public int killCount=0;
     [Header("基地生命值")]
     public int baseHealth =100; // 基地的初始生命值
     public int currentHealth; // 当前生命值
     public int LastWaveHealth;//上一波剩余生命值
 
     void Awake()
-    {
+    {       
+        Instance = this;
+        GameResultData.GameDataReset();
         currentHealth = baseHealth; // 初始化当前生命值
         LastWaveHealth =currentHealth;
     }
@@ -89,11 +94,13 @@ public class GameResultManager : MonoBehaviour
         {
             Debug.Log("游戏胜利！");
             // 在这里可以添加游戏胜利的逻辑，比如显示胜利界面、停止游戏等
+            GoToResultScene(true);            // 胜利
         }
         else if (currentHealth <= 0)
         {
             Debug.Log("游戏失败！");
             // 在这里可以添加游戏失败的逻辑，比如显示失败界面、停止游戏等
+             GoToResultScene(false);            // 胜利
         }
         else
         {
@@ -104,5 +111,23 @@ public class GameResultManager : MonoBehaviour
         }
        
     }
+
+    /// <summary>把本局数据写进静态类，然后切到结算场景</summary>
+void GoToResultScene(bool victory)
+{
+    // ① 填数据
+    GameResultData.isVictory     = victory;
+    GameResultData.wavesCleared  = WaveManager.Instance.currentWave - 1;   // 已在打的那波不算
+    GameResultData.wavesTotal    = WaveManager.Instance.totalWaves;
+    GameResultData.kills         = killCount;        // 需要一个累计变量，见下
+    GameResultData.baseHealth    = currentHealth;
+    GameResultData.baseHealthMax = baseHealth;
+
+    // ② 恢复时间（结算场景不能被冻结）
+    Time.timeScale = 1f;
+
+    // ③ 切场景
+    SceneManager.LoadScene("GameOver");
+}
 
 }

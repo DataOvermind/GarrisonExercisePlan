@@ -15,7 +15,7 @@ public class StartGameUI : MonoBehaviour
 
     void OnStartClicked()
     {
-        Time.timeScale = 1f;                     //必须恢复，防止上一个场景停在暂停
+        Time.timeScale = 1f;//必须恢复，防止上一个场景停在暂停
         SceneManager.LoadScene(gameSceneName);
     }
 }

@@ -102174,7 +102174,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 903448ac40aa27d459dced1cd7be505c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseHealth: 1000
+  gameSceneName: 
+  killCount: 0
+  baseHealth: 1
   currentHealth: 0
   LastWaveHealth: 0
 --- !u!114 &2113045019

@@ -9,7 +9,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {  
     public EnemyParameter enemy;      // 这一只怪属于哪种类型（运行时由 Init 赋值）
-    public EnemyStatus status;
+    public EnemyStatus status;//附着状态
     CircleCollider2D _col;      // 缓存碰撞体，避免每次 GetComponent
    
     public float currentHp;
@@ -144,6 +144,7 @@ public class Enemy : MonoBehaviour
         _isDead =true;
         OnDied?.Invoke();//唤起死亡事件
         Economy.Instance.EconomyAdd(enemy.bounty);  // 敌人死亡，为玩家添加金币
+        GameResultManager.Instance.killCount++;
         
         if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved(this);//通知波次管理器，敌人死亡
         if(enemy.deathVfx!=null)Instantiate(enemy.deathVfx,transform.position,Quaternion.identity);//播放特效
