@@ -19,6 +19,7 @@ public class PauseManager : MonoBehaviour
     void Awake()
     {
         Instance =this;
+        IsPaused =false;
     }
 
     void Start()
@@ -34,8 +35,8 @@ public class PauseManager : MonoBehaviour
 
      public void Toggle()                         // 开关
     {
-        if (IsPaused) Resume();                  // 正在暂停 → 恢复
-        else          Pause();                   // 没暂停 → 暂停
+        if (IsPaused) Resume();                  // 正在暂停 ，恢复
+        else          Pause();                   // 没暂停 ， 暂停
     }
 
     public void Pause()// 进入暂停
@@ -45,28 +46,29 @@ public class PauseManager : MonoBehaviour
 
         if (pausePanel != null)pausePanel.SetActive(true);
 
-        OnPauseChanged?.Invoke(true);// 通知订阅者（比如 AudioManager 压低音乐）
+        OnPauseChanged?.Invoke(true);// 通知订阅者
     }
 
-    public void Resume()                         // 恢复游戏
+    public void Resume()// 恢复游戏
     {
-        IsPaused = false;                        // 清除标记
-        Time.timeScale = 1f;                     // 恢复正常时间流速
+        IsPaused = false;// 清除标记
+        Time.timeScale = 1f;// 恢复正常时间流速
 
         if (pausePanel != null)pausePanel.SetActive(false);// 隐藏面板
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SaveAll();     // 关闭时存盘，避免强退丢设置
 
-        OnPauseChanged?.Invoke(false);           // 通知订阅者
+        OnPauseChanged?.Invoke(false); // 通知订阅者
     }
     
-    /// <summary>返回主菜单前必须恢复时间</summary>
-    public void BackToMenu(string sceneName)     // 结算/暂停界面调
+    public void BackToMenu()//回到主菜单
     {
-        Time.timeScale = 1f;                     //不恢复的话新场景一进来就是冻结的
+        Time.timeScale = 1f;//恢复时间
 
-        if (AudioManager.Instance != null)       // 音频管理器存在
-            AudioManager.Instance.SaveAll();     //   保存音量设置
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SaveAll(); //   保存音量设置
 
-        SceneManager.LoadScene(sceneName);       // 切场景
+        SceneManager.LoadScene("MainMenu");       // 切场景
     }
 
     void OnDestroy()

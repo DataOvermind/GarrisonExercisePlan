@@ -9,9 +9,10 @@ public class EnemySpawn : MonoBehaviour
     public MapGrid grid;                            // 地图，用来读刷怪点、算格心坐标
     public GameObject enemyPrefab;                  // 敌人模板（必须是 Project 里的 Prefab 资产）
     [Header("节奏")]
-    public float gapBetweenEnemies = 5f;         // 同一个点连续刷怪的间隔（秒）
-    public float gapBetweenPoints  = 5f;          // 两个刷怪点之间的间隔（秒）
+    public float gapBetweenEnemies = 6f;         // 同一个点连续刷怪的间隔（秒）
+    public float gapBetweenPoints  = 6f;          // 两个刷怪点之间的间隔（秒）
     public float gapDown =0.4f;//每次生成gap减少的时间
+    public float WaveDown ;
     [Header("解锁节奏")]
     public int startMaxIndex = 0;      // 第 1 波能用到第几个（0 = 只有第一个）
     public int wavesPerUnlock = 2;     // 每 2 波解锁一个新怪
@@ -71,6 +72,7 @@ public class EnemySpawn : MonoBehaviour
         + $"预算={budget} 组出={list.Count}只 实际价值={sum} "
         + $"maxCount={WaveManager.Instance.maxCount}");
 
+        WaveDown = Mathf.Clamp(WaveManager.Instance.currentWave,0,4);
 
         StartCoroutine(SpawnRoutine(list));   // 启动刷怪协程
     }
@@ -153,7 +155,7 @@ public class EnemySpawn : MonoBehaviour
                 gapBetweenEnemies = Mathf.Clamp(gapBetweenEnemies,0.1f,5f);
                 yield return new WaitForSeconds(gapBetweenEnemies);   // 间隔
             }
-            gapBetweenPoints -=gapDown;
+            gapBetweenPoints -=gapDown+WaveDown;
             gapBetweenPoints = Mathf.Clamp(gapBetweenPoints,0.1f,5f);
             yield return new WaitForSeconds(gapBetweenPoints);        // 换点前多等一会
         }

@@ -42,7 +42,7 @@ public class WaveManager :MonoBehaviour
     void Awake()
     {
         Instance = this;
-        currentWave = 1;
+        currentWave = 0;
         aliveCount = 0;
     }
 
@@ -53,12 +53,12 @@ public class WaveManager :MonoBehaviour
         if (currentWave >= totalWaves) return;
         if (spawner == null) { Debug.LogError("[WaveManager] 没拖 spawner", this); return; }
 
-       
+        currentWave++;
         aliveCount = 0;
         OnWaveStart?.Invoke(currentWave, totalWaves);
         Debug.Log($"当前第 { currentWave } 波");
-        spawner.gapBetweenEnemies =5f;
-        spawner.gapBetweenPoints =5f;
+        spawner.gapBetweenEnemies =6f;
+        spawner.gapBetweenPoints =6f;
 
         spawner.SpawnWave();                              // ← 关键：真正开始
     }
@@ -92,7 +92,6 @@ public class WaveManager :MonoBehaviour
         // StopCoroutine(spawner.SpawnRoutine(list));
         NextWaveButtonUI.instance.ThisWaveOver();//下一波按钮下移
         OnWaveOver?.Invoke(currentWave, totalWaves);
-        currentWave++;
     }
 
     public void OnWaveTimeFinished()

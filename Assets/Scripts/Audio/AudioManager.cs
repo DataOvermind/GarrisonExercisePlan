@@ -8,8 +8,6 @@ public class AudioManager : MonoBehaviour
 {
    public static AudioManager Instance;
 
-   [Header("混音器")]
-   public AudioMixer mixer;
 
    [Header("音源")]
    public AudioSource bgmSource;
@@ -39,8 +37,8 @@ public class AudioManager : MonoBehaviour
     void Apply()
     {
         AudioListener.volume =Mathf.Clamp01(_master);
-        bgmSource.volume = Mathf.Clamp01(_bgm); 
-        sfxSource.volume = Mathf.Clamp01(_sfx);//   音效音量
+        if(bgmSource !=null)bgmSource.volume = Mathf.Clamp01(_bgm); 
+        if(sfxSource !=null)sfxSource.volume = Mathf.Clamp01(_sfx);//   音效音量
     }
 
     public float GetMaster() => _master;  // 给设置面板读初始值用

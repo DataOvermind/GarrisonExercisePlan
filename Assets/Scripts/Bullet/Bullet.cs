@@ -9,19 +9,31 @@ public class Bullet : MonoBehaviour
     public float firingV;//飞行速度
     public float lifetime;//生命周期
     public string attackEffect;
+    public float spriteOffset = 0;
     [Header("附着")]
     public AttachConfig attach;
     [Range(1, 3)] public int attachLevel = 1;  
 
     [Header("特效")]
     public GameObject hitVfx;//命中特效
+    [Header("音效")]
+    public AudioClip HitSFX;
 
     Vector3 dir=Vector3.zero;//飞行方向，默认为零
 
     Enemy _target;//敌人引用
-    bool isHited;//判断是否击中
+    bool isHited;//判断是否击中\
 
+    float _angle;
 
+    void Start()
+    {   
+         float target = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg+spriteOffset;
+         _angle = Mathf.MoveTowardsAngle(_angle, target, 360);
+        // 用 MoveTowardsAngle 而不是 Lerp，因为它会正确处理 359°→1° 的跨越
+
+        transform.rotation =Quaternion.Euler(0f, 0f, _angle);
+    }
 
     public void Update()
     {
@@ -65,6 +77,7 @@ public class Bullet : MonoBehaviour
         isHited =true;
         if(hitVfx !=null)Instantiate(hitVfx, transform.position, Quaternion.identity);
         // 在子弹当前位置生成一个独立的特效物体;
+        AudioManager.Instance.PlaySFX(HitSFX);
         Destroy(gameObject); //销毁自己，先销毁，后使用对象池，减少性能消耗
 
     }

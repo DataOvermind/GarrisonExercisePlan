@@ -138,6 +138,7 @@ MonoBehaviour:
   firingV: 25
   lifetime: 3
   attackEffect: "\u9020\u6210\u4E2D\u91CF\u7535\u78C1\u4F24\u5BB3\uFF0C\u5E76\u65BD\u52A0\u6613\u4F24"
+  spriteOffset: 90
   attach:
     type: 3
     level1:
@@ -151,6 +152,7 @@ MonoBehaviour:
       duration: 3
   attachLevel: 2
   hitVfx: {fileID: 7911428718094176885, guid: 25a7dba9dfd992a4eaf8732897ec0983, type: 3}
+  HitSFX: {fileID: 8300000, guid: eb6ba94b81ae6df4c82dfa2f12b9d810, type: 3}
 --- !u!50 &5754328185977903723
 Rigidbody2D:
   serializedVersion: 4
