@@ -39,9 +39,9 @@ public class GetBGMSource : MonoBehaviour
             case 5: AudioManager.Instance.PlayBGM(fightBGM2);break;
             case 6: AudioManager.Instance.PlayBGM(fightBGM3);break;
             case 7: AudioManager.Instance.PlayBGM(fightBGM3);break;
-            case 8: AudioManager.Instance.PlayBGM(fightBGM3);break;
+            case 8: AudioManager.Instance.PlayBGM(fightBGM4);break;
             case 9: AudioManager.Instance.PlayBGM(fightBGM4);break;
-            case 10: AudioManager.Instance.PlayBGM(fightBGM4);break;
+            case 10: AudioManager.Instance.PlayBGM(fightBGM5);break;
             default: AudioManager.Instance.PlayBGM(fightBGM1);break;
         }
     }

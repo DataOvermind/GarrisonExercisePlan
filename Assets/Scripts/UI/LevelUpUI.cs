@@ -8,6 +8,7 @@ public class LevelUpUI : MonoBehaviour
 {
    Button button;
    public TextMeshProUGUI label;//拖文本显示UI
+   public AudioClip audioClip;
 
     void Awake()
     {
@@ -23,7 +24,8 @@ public class LevelUpUI : MonoBehaviour
     public void LevelUpButtonClicked()
     {
         if(ShopManager.Instance.TryLevelUp())//尝试升级，并返回是否升本成功
-        {
+        {   
+            AudioManager.Instance.PlaySFX(audioClip);
             UpdateText(ShopManager.Instance.currentLevel);
         }        
     }

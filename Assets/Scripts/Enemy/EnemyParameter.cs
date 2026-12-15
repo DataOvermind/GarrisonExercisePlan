@@ -1,5 +1,14 @@
 using UnityEngine; 
 
+/// <summary>敌人特殊能力枚举</summary>
+public enum EnemyAbility
+{
+    None,              // 无
+    ReflectPhysics,    // 反弹物理子弹
+    SpinTowers,        // 受击时让范围内的塔旋转
+    ALL,
+}
+
 [CreateAssetMenu( menuName = "EnemyParamter")]
 public class EnemyParameter : ScriptableObject 
 {
@@ -26,4 +35,16 @@ public class EnemyParameter : ScriptableObject
     [Header("碰撞体")]
     public float colliderRadius = 0.35f;        // 碰撞半径
     public Vector2 colliderOffset = Vector2.zero;// 碰撞体相对物体的偏移，留0
+
+    [Header("特殊能力")]
+    public EnemyAbility ability = EnemyAbility.None;    // 能力类型
+    public float abilityRadius = 3f;                    // 生效半径
+    public float abilityDuration = 2f;                  // 持续时间
+    public float abilityCooldown = 1f;                  // 冷却
+
+    [Header("能力音效")]
+    public AudioClip reflectSFX; // 3 号：金属反弹
+    public AudioClip abilitySFX;  // 4 号：大地震颤
+
+    
 }

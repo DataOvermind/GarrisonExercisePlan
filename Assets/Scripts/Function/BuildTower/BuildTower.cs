@@ -10,6 +10,7 @@ public class BuildTower : MonoBehaviour
     [Header("挂载")]
     public MapGrid _grid;
     public Camera _cam;
+    public AudioClip PlaceSFX;
     
     public GameObject _selectedPrefab;     // 当前选中的塔 Prefab
     public Tower tower;
@@ -92,13 +93,15 @@ public class BuildTower : MonoBehaviour
 
         Economy.Instance.EconomyDecrease(cost);
         _stock[_selectedPrefab]--; // 减少存量
+        AudioManager.Instance.PlaySFX(PlaceSFX);
 
         Vector3 pos = _grid.CellCenterToWorld(cell.x, cell.y);
         pos.z = 0f;
         Instantiate(_selectedPrefab, pos, Quaternion.identity);
 
         Tip($"建成，花费 {cost}，剩余 {Economy.Instance.currentCoins}");
-        _selectedPrefab =null;
+        if(!Input.GetKey(KeyCode.LeftShift))_selectedPrefab =null;
+        if(_selectedPrefab !=null&&_stock[_selectedPrefab]==0)_selectedPrefab =null;
         RangeIndicator.Instance.Hide();
         return true;
     }

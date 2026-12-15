@@ -6390,7 +6390,7 @@ MonoBehaviour:
   gapDown: 0.7
   WaveDown: 0
   startMaxIndex: 0
-  wavesPerUnlock: 2
+  wavesPerUnlock: 1
 --- !u!114 &990238434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7585,7 +7585,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2006100069
-  m_SortingOrder: 60
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!224 &1396879330
 RectTransform:
@@ -101825,6 +101825,7 @@ MonoBehaviour:
   builder: {fileID: 2113045015}
   refundRate: 0
   removeUI: {fileID: 1696996761}
+  clip: {fileID: 8300000, guid: c3033d87f69d5ba498f264ef731fb8e3, type: 3}
 --- !u!1 &1701202104
 GameObject:
   m_ObjectHideFlags: 0
@@ -102318,6 +102319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 1706754813}
+  audioClip: {fileID: 8300000, guid: 19239145c6e70ce4eb62688b94b8737f, type: 3}
 --- !u!1 &1819914754
 GameObject:
   m_ObjectHideFlags: 0
@@ -103978,6 +103980,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _grid: {fileID: 1378076032}
   _cam: {fileID: 519420031}
+  PlaceSFX: {fileID: 8300000, guid: 25f70eb67fdc69349bcf6fb16020e089, type: 3}
   _selectedPrefab: {fileID: 0}
   tower: {fileID: 0}
 --- !u!114 &2113045016
@@ -103992,17 +103995,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de950d9b69350a64eb5fbdb473835f73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  totalWaves: 1
-  <currentWave>k__BackingField: 0
+  totalWaves: 5
+  <currentWave>k__BackingField: 4
   <aliveCount>k__BackingField: 0
   spawner: {fileID: 990238433}
-  baseValue: 1000
+  baseValue: 100
   valueMultiplier: 1.5
   maxValue: 999999999
   currentWaveValue: 0
   pool:
   - {fileID: 11400000, guid: 9c9fa84f76913164d92f71d2ca04a542, type: 2}
+  - {fileID: 11400000, guid: 14fab0e7996714d4daf45037b1487a75, type: 2}
   - {fileID: 11400000, guid: 0f3ec6ea48c604f49ad4c5b61c21fd4d, type: 2}
+  - {fileID: 11400000, guid: bdc428a1930aa43489a8c2ce7c98f6a3, type: 2}
+  - {fileID: 11400000, guid: 95c73d78c0a57394b986b1e0384a648e, type: 2}
   maxCount: 999999
   spawnRule: 0
   randomCount: 2
@@ -104033,7 +104039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   killCount: 0
-  baseHealth: 1
+  baseHealth: 2000
   currentHealth: 0
   LastWaveHealth: 0
 --- !u!114 &2113045019
@@ -104137,6 +104143,7 @@ MonoBehaviour:
     - 15
   currentLevel: 1
   refreshCost: 1
+  clip: {fileID: 8300000, guid: 243cdf81c93553b47ae10f49717dae2f, type: 3}
 --- !u!212 &2113045022
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -104448,6 +104455,7 @@ MonoBehaviour:
   fireGap: 0.8
   fireCooldownTime: 0
   number: 0
+  spinSpeed: 1440
   turnSpeed: 3
   spriteOffset: 0
 --- !u!212 &3421724169311708787

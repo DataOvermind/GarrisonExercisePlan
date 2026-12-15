@@ -43,13 +43,6 @@ public class GameResultManager : MonoBehaviour
         currentHealth--; // 每次有敌人到达基地，生命值减1
         Debug.Log("基地生命值：" + currentHealth);
 
-        if (WaveManager.Instance.aliveCount <= 0)
-        {
-            Debug.Log("当前波次敌人已全部消灭，波次结束，基地生命值：" + currentHealth);
-            WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束
-            LastWaveHealth =currentHealth;
-        }
-
 
         if (currentHealth <= 0)
         {  
@@ -60,9 +53,9 @@ public class GameResultManager : MonoBehaviour
 
     void HandleAliveCountChanged(int aliveCount)
     {
-        if (aliveCount <= 0&&currentHealth == LastWaveHealth&&WaveManager.Instance.currentWaveValue<=0)
+        if (aliveCount <= 0)
         {
-            Debug.Log("当前波次敌人已全部消灭，完美作战，！！！！！波次结束，基地生命值：" + currentHealth);
+            Debug.Log("当前波次敌人已全部消灭！！波次结束，基地生命值：" + currentHealth);
             WaveManager.Instance.OnWaveFinished();//通知波次管理器，波次结束
         }
         LastWaveHealth =currentHealth;
@@ -87,7 +80,8 @@ public class GameResultManager : MonoBehaviour
         Enemy[] remainingEnemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
         foreach (Enemy enemy in remainingEnemies)
         {
-            Destroy(enemy.gameObject);//后面改为放回对象池
+            WaveManager.Instance.OnEnemyRemoved(enemy);
+            enemy.ReleaseToPool(); 
         }
 
         if (currentWave >= totalWaves && currentHealth > 0)
@@ -117,7 +111,7 @@ void GoToResultScene(bool victory)
 {
     // ① 填数据
     GameResultData.isVictory     = victory;
-    GameResultData.wavesCleared  = WaveManager.Instance.currentWave - 1;   // 已在打的那波不算
+    GameResultData.wavesCleared  = WaveManager.Instance.currentWave;
     GameResultData.wavesTotal    = WaveManager.Instance.totalWaves;
     GameResultData.kills         = killCount;        // 需要一个累计变量，见下
     GameResultData.baseHealth    = currentHealth;

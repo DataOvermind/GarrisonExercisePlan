@@ -12,6 +12,7 @@ public class StartGameUI : MonoBehaviour,IPointerEnterHandler
     public AudioClip EnterSFX;
     public AudioClip ClickSFX;
     public string gameSceneName = "Level01";     // 目标场景名
+    
 
     void Start()
     {
@@ -23,7 +24,7 @@ public class StartGameUI : MonoBehaviour,IPointerEnterHandler
     {
         AudioManager.Instance.PlaySFX(ClickSFX);
         Time.timeScale = 1f;//必须恢复，防止上一个场景停在暂停
-        SceneManager.LoadScene(gameSceneName);
+        SceneLoadFadeUI.Instance.TickSceneChange(gameSceneName);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

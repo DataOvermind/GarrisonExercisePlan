@@ -23,6 +23,10 @@ public class Tower : MonoBehaviour
     public float fireCooldownTime;
     [Header("存量")]
     public int number=0;
+    [Header("异常状态")]
+    public float spinSpeed =1440f;      // 自转速度（度/秒）
+
+    float _spinTimer;                   // 剩余旋转时间
 
 
     public float turnSpeed;
@@ -53,7 +57,13 @@ public class Tower : MonoBehaviour
     }
 
     void Update() 
-    {
+    {   
+         //旋转状态优先
+        if (_spinTimer > 0f)
+        {
+            _spinTimer -= Time.deltaTime;
+            transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime);
+        }
         currentState?.LogicUpdate();    // 每帧驱动逻辑更新；?. 防空
     }
     void FixedUpdate()
@@ -88,6 +98,7 @@ public class Tower : MonoBehaviour
     {
         // 前置条件：流场必须建好，否则查不到距离，直接返回
         if (flow == null || flow.Field == null || !flow.Field.IsReady) return null;
+        if( _spinTimer>0)return null;
 
         // 圆形范围查询。NonAlloc 版本把结果写进我们自己的数组，
         // 不产生新的数组分配。返回值是实际查到的个数。
@@ -105,7 +116,7 @@ public class Tower : MonoBehaviour
             // 从碰撞体反查敌人组件
             var enemy = _hits[i].GetComponent<Enemy>();
 
-            if (enemy == null) continue;  // 这一层上可能有别的物体（比如障碍），跳过
+            if (enemy == null||!enemy.IsAlive) continue;  // 这一层上可能有别的物体（比如障碍），跳过
 
             float dist = DistToStrongHold(enemy.transform.position);   // 算它到据点的路径距离
 
@@ -140,7 +151,8 @@ public class Tower : MonoBehaviour
 
     ///面向敌人///
     public void FaceTarget(UnityEngine.Vector3 targetPos)
-    {
+    {   
+        if (_spinTimer > 0f) return;//旋转期间不接管朝向
         var dir = targetPos- transform.position;
         if (dir.sqrMagnitude < 1e-6f) return; //重合直接返回
         float target = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + spriteOffset;
@@ -155,12 +167,14 @@ public class Tower : MonoBehaviour
     }
 
 
-    /// <summary>开火（待实现）</summary>
+    /// <summary>开火</summary>
     public void Fire(Enemy target)
-    {
-        // TODO：生成子弹 / 扣血 / 播特效
-        var bullet = Instantiate(BulletPrefab, transform.position, UnityEngine.Quaternion.identity);
-        bullet.GetComponent<Bullet>().InitBullet(target);
+    {   
+        GameObject go;
+        go = PoolManager.Instance.Spawn(BulletPrefab,transform.position,UnityEngine.Quaternion.identity);
+
+        var bullet =go.GetComponent<Bullet>();
+        bullet.InitBullet(target);
     }
 
     public bool InCoolDown()
@@ -168,7 +182,10 @@ public class Tower : MonoBehaviour
         return fireCooldownTime<=0? false:true;
     }
 
-
+    public void ApplySpin(float duration)
+    {
+        _spinTimer = Mathf.Max(_spinTimer, duration);      // 取较长的那个
+    }
 
 
 }

@@ -3,7 +3,9 @@ guid: 4089c5d3eecee9449965a82a50e1fc73
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - label: {instanceID: 0}
+  - audioClip: {fileID: 8300000, guid: 19239145c6e70ce4eb62688b94b8737f, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

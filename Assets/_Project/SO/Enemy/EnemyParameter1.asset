@@ -17,10 +17,16 @@ MonoBehaviour:
   maxForce: 8
   turnSpeed: 1080
   spriteOffset: -90
-  maxHp: 30
+  maxHp: 100
   deathVfx: {fileID: 0}
-  value: 10
+  value: 1
   weight: 5
-  bounty: 10
+  bounty: 1
   colliderRadius: 0.85
   colliderOffset: {x: 0, y: 0}
+  ability: 0
+  abilityRadius: 3
+  abilityDuration: 2
+  abilityCooldown: 1
+  reflectSFX: {fileID: 0}
+  abilitySFX: {fileID: 0}

@@ -11,7 +11,7 @@ public class EnemySpawn : MonoBehaviour
     [Header("节奏")]
     public float gapBetweenEnemies = 6f;         // 同一个点连续刷怪的间隔（秒）
     public float gapBetweenPoints  = 6f;          // 两个刷怪点之间的间隔（秒）
-    public float gapDown =0.4f;//每次生成gap减少的时间
+    public float gapDown =0.6f;//每次生成gap减少的时间
     public float WaveDown ;
     [Header("解锁节奏")]
     public int startMaxIndex = 0;      // 第 1 波能用到第几个（0 = 只有第一个）
@@ -20,11 +20,6 @@ public class EnemySpawn : MonoBehaviour
     void Start()
     {
         SortPool();  // 按价值升序,排序怪物池，保证"下标越大越强"
-    }
-
-    void Update()
-    {
-
     }
 
     void SortPool()
@@ -56,7 +51,6 @@ public class EnemySpawn : MonoBehaviour
 
 
         List<EnemyParameter> list = BuildWave(budget,maxIndex);      // 按预算组出"这一波有哪些怪"
-        // ↑ 先算出完整列表，再开始刷——这样能提前知道总数、打印日志、做 UI 预告
 
         if (list.Count == 0)                        // 组不出怪（池子空 / 预算太低）
         {
@@ -67,6 +61,7 @@ public class EnemySpawn : MonoBehaviour
         int sum = 0;                                // 统计实际总价值
         foreach (var e in list) sum += e.value;     // 累加
         WaveManager.Instance.currentWaveValue = sum; // 更新当前波次剩余价值
+        WaveManager.Instance.aliveCount =list.Count;
 
         Debug.Log($"[Spawner] 第{WaveManager.Instance.currentWave}波 "
         + $"预算={budget} 组出={list.Count}只 实际价值={sum} "
@@ -163,18 +158,20 @@ public class EnemySpawn : MonoBehaviour
 
     void SpawnOne(Vector2Int cell, EnemyParameter def)
     {
-        Vector3 pos = grid.CellCenterToWorld(cell.x, cell.y);   // 格子 → 格心世界坐标
-        pos.z = 0f;                                            // 和 2D 平面一致
-
-        var go = Instantiate(enemyPrefab, pos, Quaternion.identity);   // 生成
+        Vector3 pos = grid.CellCenterToWorld(cell.x, cell.y);// 格子转成格心世界坐标
+        pos.z = 0f;// 和 2D 平面一致
+        
+        GameObject go;
+        go = PoolManager.Instance.Spawn(enemyPrefab, pos, Quaternion.identity);// 生成
         var enemy = go.GetComponent<Enemy>();                  // 取组件
 
-        if (enemy == null)                                     // 模板上没挂 Enemy
-        {
-            Debug.LogError("[Spawner] enemyPrefab 上没有 Enemy 组件", this);
-            Destroy(go);                                       // 销毁半成品，避免残留
-            return;
-        }
+        // if (enemy == null)                                     // 模板上没挂 Enemy
+        // {
+        //     Debug.LogError("[Spawner] enemyPrefab 上没有 Enemy 组件", this);
+        //     go.GetComponent<PooledObject>()?.Release();
+        //     Destroy(go);                                       // 销毁半成品，避免残留
+        //     return;
+        // }
 
         enemy.InitandSetField( flow.Field,def);// ← 关键：套用配置 + 注入流场
         

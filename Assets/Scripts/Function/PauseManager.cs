@@ -67,6 +67,7 @@ public class PauseManager : MonoBehaviour
 
         if (AudioManager.Instance != null)
             AudioManager.Instance.SaveAll(); //   保存音量设置
+        PoolManager.Instance.ClearAll();
 
         SceneManager.LoadScene("MainMenu");       // 切场景
     }

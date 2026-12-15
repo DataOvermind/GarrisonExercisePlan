@@ -6,8 +6,9 @@ using UnityEngine;
 /// <summary>
 /// 敌人移动：流场给方向，Steering 给速度
 /// </summary>
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IPoolable
 {  
+    public AudioClip ReachStrongHoldSFX;
     public EnemyParameter enemy;      // 这一只怪属于哪种类型（运行时由 Init 赋值）
     public EnemyStatus status;//附着状态
     CircleCollider2D _col;      // 缓存碰撞体，避免每次 GetComponent
@@ -24,6 +25,11 @@ public class Enemy : MonoBehaviour
     FlowField _flowField;//流场引用，由 InitandSetField函数引入
     bool _isArrived;
     bool _isDead;
+    public bool IsAlive=> !_isDead && !_isArrived && gameObject.activeInHierarchy;
+
+    float _abilityCooldown;//技能冷却计时
+    
+        
 
 
     void Awake()
@@ -36,7 +42,8 @@ public class Enemy : MonoBehaviour
     }
 
     void Update()
-    {
+    {   
+        if (_abilityCooldown > 0f) _abilityCooldown -= Time.deltaTime;
         EnemySteering();
     }
 
@@ -63,12 +70,25 @@ public class Enemy : MonoBehaviour
         _col.radius = p.colliderRadius;
         _col.offset = p.colliderOffset;
         }
+
+        _angle = 0f;                                         // 朝向角复位
+        transform.rotation = Quaternion.identity;            // 旋转复位
+
+        if (sr != null) sr.color = originColor;              // 颜色复位（防止残留闪红）
+        if (flashRoutine != null)                            // 有协程在跑
+        {
+            StopCoroutine(flashRoutine);                     //   停掉
+            flashRoutine = null;                             //   清句柄
+        }
+
+        status.ResetStatus();//清空附着
+        _abilityCooldown = 0f;
     }
 
     /// <summary>
     /// 
     public void EnemySteering()//敌人移动
-    {
+    {   
         if (_flowField == null || !_flowField.IsReady || _isArrived) return;
         
         var EnemyCellPos=_flowField._grid.WorldToCell(transform.position);
@@ -121,6 +141,10 @@ public class Enemy : MonoBehaviour
         if(_isDead)return ;//已经死亡就直接返回
         currentHp -=damage*status._vulnScale;
 
+        // ★ 特殊能力：受击时让范围内的塔旋转
+         if (enemy != null && enemy.ability == EnemyAbility.SpinTowers)
+        TrySpinTowers();
+
         // 闪红反馈
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(HurtFlash());
@@ -148,16 +172,65 @@ public class Enemy : MonoBehaviour
         
         if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved(this);//通知波次管理器，敌人死亡
         if(enemy.deathVfx!=null)Instantiate(enemy.deathVfx,transform.position,Quaternion.identity);//播放特效
-        Destroy(gameObject);//先销毁对象，之后构建对象池
+        
+        ReleaseToPool();//回收
     }
 
     public void ReachStrongHold()
     {
+        AudioManager.Instance.PlaySFX(ReachStrongHoldSFX,1f,1f);
         _isArrived=true;
         if (WaveManager.Instance != null) WaveManager.Instance.OnEnemyRemoved(this);//通知波次管理器，敌人到达终点
         OnReachedStrongHold?.Invoke();//唤醒到达事件
-        Destroy(gameObject);//先销毁对象，之后构建对象池
+        ReleaseToPool();//回收
         return;
     }
 
+    public void ReleaseToPool()
+    {
+        var po = GetComponent<PooledObject>();// 取池标记
+        if (po != null && PoolManager.Instance != null)
+            PoolManager.Instance.Despawn(po);//   回收
+        else
+            Destroy(gameObject); //   没池就销毁
+    }
+
+
+     public void OnSpawned()   { } 
+     public void OnDeSpawned()
+    {
+        _flowField = null;
+        _velocity = Vector2.zero;
+        _smoothDir = Vector2.zero;
+    }
+
+    //-------------技能--------------------
+    void TrySpinTowers()
+    {
+        if (_abilityCooldown > 0f) return;                 // 还在冷却
+        _abilityCooldown = enemy.abilityCooldown;          // 起冷却
+
+        if (enemy.abilitySFX != null)
+        AudioManager.Instance.PlaySFX(enemy.abilitySFX, 1f, 0f);
+
+        // 找范围内的所有碰撞体
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, enemy.abilityRadius);
+
+        foreach (var h in hits)
+        {
+            var tower = h.GetComponent<Tower>();           // 是塔吗
+            if (tower != null)
+                tower.ApplySpin(enemy.abilityDuration);    // 让它转
+        }
+    }
+
+    public bool TryReflect(Bullet bullet)
+    {
+        if(enemy ==null)return false;
+        if(enemy.ability!=EnemyAbility.ReflectPhysics)return false;
+        if (bullet.attach.type != AttachType.None) return false;// 不是物理弹
+
+        return true;
+    }
+    
 }

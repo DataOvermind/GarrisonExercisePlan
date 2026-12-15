@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -8,10 +9,16 @@ public class AudioManager : MonoBehaviour
 {
    public static AudioManager Instance;
 
+   readonly Dictionary<AudioClip,float> _lastPlayTime =new Dictionary<AudioClip, float>();
+
 
    [Header("音源")]
    public AudioSource bgmSource;
    public AudioSource sfxSource;
+   [Header("淡入淡出")]
+   public float bgmFadeTime=1.4f;//淡入淡出时间
+
+   Coroutine _bgmFade; // 当前淡入淡出协程的句柄
 
    float _master = 0.8f; // 总音量 0~1
     float _bgm = 0.7f;// 音乐音量 0~1
@@ -37,7 +44,7 @@ public class AudioManager : MonoBehaviour
     void Apply()
     {
         AudioListener.volume =Mathf.Clamp01(_master);
-        if(bgmSource !=null)bgmSource.volume = Mathf.Clamp01(_bgm); 
+        if(bgmSource !=null||_bgmFade == null)bgmSource.volume = Mathf.Clamp01(_bgm); 
         if(sfxSource !=null)sfxSource.volume = Mathf.Clamp01(_sfx);//   音效音量
     }
 
@@ -74,21 +81,69 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.Save(); //落盘
     }
 
-    public void PlayBGM(AudioClip clip)
+    public void PlayBGM(AudioClip clip,float fadeTime =-1f)
     {
         if(bgmSource ==null ||clip ==null)return;
         if(bgmSource.clip==clip&&bgmSource.isPlaying)return;
+
+        if(fadeTime<0)fadeTime = bgmFadeTime;
+        if(_bgmFade != null)StopCoroutine(_bgmFade);
+        _bgmFade = StartCoroutine(SwitchBGM(clip, fadeTime));
 
         bgmSource.clip =clip;// 换曲目
         bgmSource.loop =true;// 循环播放
         bgmSource.Play();// 开始播
     }
 
-    public void PlaySFX(AudioClip clip ,float volume =1f)
+    public void PlaySFX(AudioClip clip ,float volume =1f,float cooldown =0f)
     {
         if(sfxSource ==null||clip ==null)return ;
 
+        if(cooldown >0f)
+        {
+            if(_lastPlayTime.TryGetValue(clip,out float last)&&Time.unscaledTime-last<cooldown)return;
+            _lastPlayTime[clip] =Time.unscaledTime;
+            
+        }
         sfxSource.PlayOneShot(clip,volume);// 叠加播放，最终音量 = volume × sfxSource.volume
+
         
+    }
+
+    IEnumerator SwitchBGM(AudioClip clip ,float t)
+    {
+        float half = t*0.5f;//淡出时间，淡入时间对半分
+
+        //淡出
+        if(bgmSource.isPlaying&&half>0f)
+        {
+            float from = bgmSource.volume;//当前音量
+            float time = 0f;
+            while(time <half)
+            {
+                time +=Time.unscaledDeltaTime;
+                bgmSource.volume = Mathf.Lerp(from,0f,time/half);
+                yield return null;
+            }
+        }
+
+        //换曲
+        bgmSource.Stop();
+        bgmSource.clip = clip;
+        bgmSource.loop = true;
+        bgmSource.volume = 0f;
+        bgmSource.Play();
+
+        //淡出
+        float time2 = 0f;
+        while(time2<half)
+        {
+            time2 += Time.unscaledDeltaTime;
+            bgmSource.volume =Mathf.Lerp(0f,_bgm,time2/half);
+            yield return null;
+        }
+
+        bgmSource.volume =_bgm;
+        _bgmFade =null;
     }
 }

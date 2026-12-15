@@ -39,10 +39,12 @@ public class WaveManager :MonoBehaviour
     public SpawnRule spawnRule = SpawnRule.All; // 默认全部
     public int randomCount = 2;   // RandomN 时用：挑几个点
 
+    bool _waveEnded;// 本波是否已结束
+
     void Awake()
     {
         Instance = this;
-        currentWave = 0;
+        currentWave = 1;
         aliveCount = 0;
     }
 
@@ -50,10 +52,11 @@ public class WaveManager :MonoBehaviour
         /// <summary>开下一波（按空格、按钮都调这个）</summary>
     public void StartNextWave()
     {
-        if (currentWave >= totalWaves) return;
+        if (currentWave > totalWaves) return;
         if (spawner == null) { Debug.LogError("[WaveManager] 没拖 spawner", this); return; }
 
-        currentWave++;
+        
+        _waveEnded = false; 
         aliveCount = 0;
         OnWaveStart?.Invoke(currentWave, totalWaves);
         Debug.Log($"当前第 { currentWave } 波");
@@ -66,7 +69,6 @@ public class WaveManager :MonoBehaviour
 
     public void OnEnemySpawned()
     {
-        aliveCount++;
         OnAliveCountChanged?.Invoke(aliveCount);
     }//敌人生成时调用
 
@@ -90,8 +92,11 @@ public class WaveManager :MonoBehaviour
     {   
         // List<EnemyParameter> list = new List<EnemyParameter>();
         // StopCoroutine(spawner.SpawnRoutine(list));
+        if (_waveEnded) return; 
+         _waveEnded = true;
         NextWaveButtonUI.instance.ThisWaveOver();//下一波按钮下移
         OnWaveOver?.Invoke(currentWave, totalWaves);
+        currentWave++;
     }
 
     public void OnWaveTimeFinished()

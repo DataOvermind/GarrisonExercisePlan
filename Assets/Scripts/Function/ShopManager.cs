@@ -35,7 +35,9 @@ public class ShopManager : MonoBehaviour
      [Header("商店")]
     public int refreshCost = 2;           // 手动刷新花费
     public TowerCard[] offers { get; private set; }   // 当前货架
-    public event Action OnShopChanged;                 // UI 订阅
+    public event Action OnShopChanged;// UI 订阅
+
+    public AudioClip clip;
 
     void Awake() => Instance = this;
 
@@ -159,6 +161,7 @@ public class ShopManager : MonoBehaviour
         BuildTower.Instance.AddStock(card.towerPrefab, 1);//把这张牌对应的塔入库+1
         offers[shopslot] = null;// 买走的格子空出来
         OnShopChanged?.Invoke();// 通知 UI 把这一格变暗
+        AudioManager.Instance.PlaySFX(clip);
         return true;// 成功
     }
                                               

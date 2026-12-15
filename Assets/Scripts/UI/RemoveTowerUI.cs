@@ -9,6 +9,7 @@ public class RemoveTowerUI : MonoBehaviour
     public BuildTower builder;// 用来取 MapGrid
     public int refundRate = 0; //
     public GameObject removeUI;
+    public AudioClip   clip;
     Tower currentTower ;
 
     Button _button;
@@ -35,6 +36,7 @@ public class RemoveTowerUI : MonoBehaviour
     {
         if (tower == null || builder == null || builder._grid == null) return;
 
+        AudioManager.Instance.PlaySFX(clip);
         // ① 由世界坐标反推格子，释放占用
         Vector2Int cell = builder._grid.WorldToCell(tower.transform.position);
         builder._grid.DeleteTower(cell.x, cell.y);

@@ -12,15 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e1a250801541c4390a38a51a7f5ca6, type: 3}
   m_Name: EnemyParameter2
   m_EditorClassIdentifier: 
-  sprite: {fileID: 21300000, guid: 7afe0ff2139cf004899a79e4afcb6854, type: 3}
-  maxSpeed: 8
+  sprite: {fileID: 21300000, guid: 7c6e2f111dcc6b7498544a94b2dc86c7, type: 3}
+  maxSpeed: 10
   maxForce: 15
   turnSpeed: 1080
   spriteOffset: -90
-  maxHp: 30
+  maxHp: 60
   deathVfx: {fileID: 0}
-  value: 15
+  value: 2
   weight: 5
-  bounty: 10
-  colliderRadius: 0.7
+  bounty: 2
+  colliderRadius: 0.5
   colliderOffset: {x: 0, y: 0}
+  ability: 0
+  abilityRadius: 3
+  abilityDuration: 2
+  abilityCooldown: 1
+  reflectSFX: {fileID: 8300000, guid: acd59390094f1014f8670eace52fddd6, type: 3}
+  abilitySFX: {fileID: 8300000, guid: 4454bbde3e776dc44ad5f90db1feea8a, type: 3}

@@ -16,7 +16,7 @@ public class TowerAttackState : TowerBaseState
     public override void LogicUpdate()
     {
             // 只有目标死了 / 出范围，才重新索敌
-        if (_target == null || !currentTower.InRange(_target.transform.position))
+        if (_target == null || !currentTower.InRange(_target.transform.position)||!_target.IsAlive)
         {
             _target = currentTower.FindTarget();
 

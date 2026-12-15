@@ -121,11 +121,20 @@ public class EnemyStatus : MonoBehaviour
         }
     }
 
-
-
     void TickRefact(Entry e,AttachConfig cfg)
     {
         
+    }
+
+    public void ResetStatus()// 敌人从池里复用时调用
+    {
+        currentAttach.type = AttachType.None;// 附着类型清空
+        currentAttach.value = 0f;// 强度清零
+        currentAttach.remainTime = 0f;// 剩余时间清零
+
+        _slowScale = 1f;// 减速倍率复位
+        _vulnScale = 1f;// 易伤倍率复位
+        _burnAccum = 0f;// 燃烧累加器复位
     }
 
 

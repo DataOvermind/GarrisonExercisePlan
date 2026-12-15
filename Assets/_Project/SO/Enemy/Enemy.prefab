@@ -99,6 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c7ddc957d6e9e84dbe8fee7b37bc411, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ReachStrongHoldSFX: {fileID: 8300000, guid: 37c9af82f30233f47afb46514580491e, type: 3}
   enemy: {fileID: 11400000, guid: 9c9fa84f76913164d92f71d2ca04a542, type: 2}
   status: {fileID: 0}
   currentHp: 0
