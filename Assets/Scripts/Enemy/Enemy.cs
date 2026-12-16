@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -28,12 +29,12 @@ public class Enemy : MonoBehaviour, IPoolable
     public bool IsAlive=> !_isDead && !_isArrived && gameObject.activeInHierarchy;
 
     float _abilityCooldown;//技能冷却计时
-    
-        
+    Coroutine PlaySpinTower;
 
 
     void Awake()
-    {
+    {   
+        
         sr =GetComponent<SpriteRenderer>();//取渲染器
         if(sr != null)originColor =sr.color;
         _col = GetComponent<CircleCollider2D>(); 
@@ -202,6 +203,13 @@ public class Enemy : MonoBehaviour, IPoolable
         _flowField = null;
         _velocity = Vector2.zero;
         _smoothDir = Vector2.zero;
+        if (PlaySpinTower != null)
+        {
+            StopCoroutine(PlaySpinTower);
+            PlaySpinTower = null;
+        }
+        var line = GetComponent<LineRenderer>();
+        if (line != null) line.enabled = false;
     }
 
     //-------------技能--------------------
@@ -216,6 +224,9 @@ public class Enemy : MonoBehaviour, IPoolable
         // 找范围内的所有碰撞体
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, enemy.abilityRadius);
 
+        //播放特效
+        StartCoroutine(PlaySpinTowerTX());
+
         foreach (var h in hits)
         {
             var tower = h.GetComponent<Tower>();           // 是塔吗
@@ -229,8 +240,57 @@ public class Enemy : MonoBehaviour, IPoolable
         if(enemy ==null)return false;
         if(enemy.ability!=EnemyAbility.ReflectPhysics)return false;
         if (bullet.attach.type != AttachType.None) return false;// 不是物理弹
-
+        
         return true;
     }
-    
+
+    public IEnumerator PlaySpinTowerTX()
+    {   
+        LineRenderer line ;
+        line = GetComponent<LineRenderer>();
+        if(line ==null) line = this.AddComponent<LineRenderer>();
+
+
+        int segments = 96;      // 段数：越高越圆
+        float width = 0.1f;     // 线宽（世界单位）
+
+        Color normalColor  = new Color(0.2f, 1f, 0.6f, 0.8f);
+        
+        line.useWorldSpace   = true;                       // 忽略物体缩放
+        line.loop            = true;                       // 首尾相连
+        line.alignment       = LineAlignment.View;         //始终面向相机，线宽均匀
+        line.textureMode     = LineTextureMode.Stretch;
+        line.numCapVertices  = 0;                          // 端点圆角
+        line.numCornerVertices = 2;                        // 拐角圆角
+        line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        line.receiveShadows  = false;
+        line.enabled = true;
+
+        // 每次调用都重设，防止 Inspector 里的值把它改坏
+        line.widthMultiplier = width;
+        line.positionCount   = segments;
+
+        float z = transform.position.z;                    // 统一 z，保证在 2D 平面
+
+        Vector3 center = transform.position;// 扩散中心固定
+        for(float r =0;r<enemy.abilityRadius;r+=Time.deltaTime*10)
+        {   
+            for (int i = 0; i < segments; i++)
+            {
+                float a = (float)i / segments * Mathf.PI * 2f; // 0 ~ 2π，均分
+                line.SetPosition(i, new Vector3(center.x + Mathf.Cos(a) * r,center.y + Mathf.Sin(a) *r,z));
+            }
+            Color c =normalColor;
+            line.startColor = c;
+            line.endColor   = c;
+
+            yield return null;
+        }
+
+        line.enabled = false; 
+
+
+
+        
+    }
 }

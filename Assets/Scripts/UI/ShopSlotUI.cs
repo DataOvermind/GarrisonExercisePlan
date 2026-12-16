@@ -129,9 +129,9 @@ public class ShopSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             costText.text = "";// 清空价格
         }            
 
-        AttackDamageText.text = has ? card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().baseDamage.ToString() : "";    // 有牌显示塔伤害，没牌清空
-        AttackRateText.text =has ? card.towerPrefab.GetComponent<Tower>().fireGap.ToString():"";
-        AttackEffectText.text =has ? card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().attackEffect:"";
+        AttackDamageText.text = has ? $"伤害         {card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().baseDamage.ToString():F1}" : "";    // 有牌显示塔伤害，没牌清空
+        AttackRateText.text =has ? $"攻速         {card.towerPrefab.GetComponent<Tower>().fireGap.ToString():F2}s":"";
+        AttackEffectText.text =has ? $"效果  {card.towerPrefab.GetComponent<Tower>().BulletPrefab.GetComponent<Bullet>().attackEffect:F1}":"";
         btn.interactable = has;// 没牌时按钮不可点
 
                           

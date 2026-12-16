@@ -19,7 +19,7 @@ MonoBehaviour:
   spriteOffset: -90
   maxHp: 100
   deathVfx: {fileID: 0}
-  value: 5
+  value: 20
   weight: 7
   bounty: 3
   colliderRadius: 0.5

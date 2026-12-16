@@ -4041,7 +4041,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6548\u679C    \u9020\u6210\u7269\u7406\u4F24\u5BB3"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3bd21f304e77db54eb98a1f35f6a2680, type: 2}
   m_sharedMaterial: {fileID: -3509209986637506031, guid: 3bd21f304e77db54eb98a1f35f6a2680, type: 2}
@@ -103598,7 +103598,7 @@ MonoBehaviour:
   nameText: {fileID: 0}
   damageText: {fileID: 593993439}
   rateText: {fileID: 971139025}
-  effectText: {fileID: 0}
+  effectText: {fileID: 659563655}
   costText: {fileID: 751799709}
   removeButton: {fileID: 1696996763}
 --- !u!1 &2089279635
@@ -103999,7 +103999,7 @@ MonoBehaviour:
   <currentWave>k__BackingField: 4
   <aliveCount>k__BackingField: 0
   spawner: {fileID: 990238433}
-  baseValue: 100
+  baseValue: 1000
   valueMultiplier: 1.5
   maxValue: 999999999
   currentWaveValue: 0
@@ -104039,7 +104039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   killCount: 0
-  baseHealth: 2000
+  baseHealth: 1000
   currentHealth: 0
   LastWaveHealth: 0
 --- !u!114 &2113045019
@@ -104142,7 +104142,7 @@ MonoBehaviour:
     - 70
     - 15
   currentLevel: 1
-  refreshCost: 1
+  refreshCost: 10
   clip: {fileID: 8300000, guid: 243cdf81c93553b47ae10f49717dae2f, type: 3}
 --- !u!212 &2113045022
 SpriteRenderer:
@@ -104395,7 +104395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!58 &237479352351090270
 CircleCollider2D:
   m_ObjectHideFlags: 0

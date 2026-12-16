@@ -9,7 +9,7 @@ using UnityEngine.Tilemaps;
 
 public class FlowField 
 {
-   const float UNREACHABLE =1000000000f;//不可到达格子的值
+   const float UNREACHABLE =9999999999999999999f;//不可到达格子的值
    static readonly Vector2Int[] Dir8=
     {
         new Vector2Int( 1,  0), new Vector2Int(-1,  0),

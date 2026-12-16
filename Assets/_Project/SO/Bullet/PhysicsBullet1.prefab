@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97ea0acd60d006f48b6ef8cf7c62594b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseDamage: 10
+  baseDamage: 15
   firingV: 20
   lifetime: 3
   attackEffect: "\u9020\u6210\u5C11\u91CF\u7269\u7406\u4F24\u5BB3"

@@ -92,8 +92,16 @@ public class EnemyStatus : MonoBehaviour
     }
 
     void TickBurn(float level)
-    {
-        _burnAccum +=level*Time.deltaTime;
+    {   
+        float dps =0;
+        switch(level)
+        {
+            case 1: dps =1f;break;
+            case 2: dps =5;break;
+            case 3: dps =10f;break;
+        }
+
+        _burnAccum +=dps*Time.deltaTime;
         if(_burnAccum>=1)
         {
             _burnAccum -=1;
@@ -105,9 +113,9 @@ public class EnemyStatus : MonoBehaviour
     {
         switch(level)
         {
-            case 1: _slowScale =0.8f;break;
-            case 2: _slowScale =0.6f;break;
-            case 3: _slowScale =0.3f;break;
+            case 1: _slowScale =0.6f;break;
+            case 2: _slowScale =0.3f;break;
+            case 3: _slowScale =0.05f;break;
         }
     }
 
@@ -115,9 +123,9 @@ public class EnemyStatus : MonoBehaviour
     {
         switch(level)
         {
-            case 1: _vulnScale =1.1f;break;
-            case 2: _vulnScale =1.2f;break;
-            case 3: _vulnScale =1.4f;break;
+            case 1: _vulnScale =1.5f;break;
+            case 2: _vulnScale =2f;break;
+            case 3: _vulnScale =4f;break;
         }
     }
 

@@ -12,6 +12,18 @@ EditorBuildSettings:
     path: Assets/Level01.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
+    path: Assets/Level02.unity
+    guid: ef5e8258ea139a64c885896ba7308712
+  - enabled: 1
+    path: Assets/Level03.unity
+    guid: fee721c34bc3c384fa96e0f9c5182db5
+  - enabled: 1
+    path: Assets/Level04.unity
+    guid: aae6c02ac04b49e4988375e5e717a17b
+  - enabled: 1
+    path: Assets/Level05.unity
+    guid: bef61315bff06624cad1f95b1c4b0c2e
+  - enabled: 1
     path: Assets/GameOver.unity
     guid: 3f637c07ffedaa94bb2450ad7601caf3
   m_configObjects: {}

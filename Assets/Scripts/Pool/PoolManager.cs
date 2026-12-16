@@ -10,7 +10,12 @@ public class PoolManager : MonoBehaviour
     readonly Dictionary<GameObject,Stack<GameObject>> _pools =new Dictionary<GameObject, Stack<GameObject>>();
 
     void Awake()
-    {
+    {   
+        if (Instance != null && Instance != this)   // 已经有一个常驻的了
+        {
+            Destroy(gameObject); // 销毁新的
+            return;
+        }
         Instance =this;
         DontDestroyOnLoad(gameObject);//跨场景常驻
     }

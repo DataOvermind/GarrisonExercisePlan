@@ -137,7 +137,7 @@ MonoBehaviour:
   baseDamage: 20
   firingV: 25
   lifetime: 3
-  attackEffect: "\u9020\u6210\u5C11\u91CF\u5BD2\u51B7\u4F24\u5BB3\uFF0C\u5E76\u51CF\u901F\u76EE\u6807"
+  attackEffect: "\u9020\u6210\u5C11\u91CF\u5BD2\u51B7\u4F24\u5BB3\uFF0C\u5E76\u51CF\u5C11\u76EE\u680740%\u79FB\u901F"
   spriteOffset: 90
   attach:
     type: 1

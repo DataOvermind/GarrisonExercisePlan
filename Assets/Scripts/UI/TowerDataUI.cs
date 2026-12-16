@@ -38,16 +38,13 @@ public class TowerDataUI : MonoBehaviour
         image.sprite= _current.TowerPrefab.GetComponentInChildren<SpriteRenderer>().sprite;
 
        // if (nameText != null)   nameText.text   = tower.name;
-        if (costText != null)   costText.text   = tower.buildCost.ToString();
-        if (rateText != null)   rateText.text   = $"攻速 {tower.fireGap:F2}s";
+        if (costText != null)   costText.text   = tower.buyCost.ToString();
+        if (rateText != null)   rateText.text   = $"攻速         {tower.fireGap:F2}s";
 
         // 攻击力在子弹上
-        Bullet bullet = (tower.BulletPrefab != null)
-                      ? tower.BulletPrefab.GetComponent<Bullet>() : null;
-        if (damageText != null)
-            damageText.text = (bullet != null) ? $"伤害 {bullet.baseDamage:F1}" : "伤害 -";
-        if (effectText != null)
-            effectText.text = (bullet != null) ? $"效果 {bullet.attackEffect:F1}" : "效果 -";
+        Bullet bullet = (tower.BulletPrefab != null)? tower.BulletPrefab.GetComponent<Bullet>() : null;
+        if (damageText != null)damageText.text = (bullet != null) ? $"伤害         {bullet.baseDamage:F1}" : "伤害 -";
+        if (effectText != null)effectText.text = (bullet != null) ? $"效果  {bullet.attackEffect:F1}" : "效果 -";
     }
 
     public void Hide()

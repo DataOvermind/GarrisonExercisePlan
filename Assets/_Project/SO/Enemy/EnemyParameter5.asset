@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e1a250801541c4390a38a51a7f5ca6, type: 3}
   m_Name: EnemyParameter5
   m_EditorClassIdentifier: 
-  sprite: {fileID: 21300000, guid: 3bfb1191a922e2a47965c0d3ca723828, type: 3}
-  maxSpeed: 10
+  sprite: {fileID: 21300000, guid: 615a1a9bcf2bebe4e92c17ce75a3bfef, type: 3}
+  maxSpeed: 50
   maxForce: 15
-  turnSpeed: 1080
+  turnSpeed: 6480
   spriteOffset: -90
   maxHp: 100
   deathVfx: {fileID: 0}
-  value: 6
-  weight: 5
+  value: 50
+  weight: 3
   bounty: 5
   colliderRadius: 0.5
   colliderOffset: {x: 0, y: 0}

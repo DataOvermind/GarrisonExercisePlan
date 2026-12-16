@@ -99,17 +99,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TowerPrefab: {fileID: 832862325560355986}
-  attackRadius: 8
+  attackRadius: 5
   EnemyLayer:
     serializedVersion: 2
     m_Bits: 64
   flow: {fileID: 0}
   BulletPrefab: {fileID: 196129145027261517, guid: f8e9f2fdc4682ff49a672cfc403c23a6, type: 3}
-  buildCost: 50
-  buyCost: 0
+  buildCost: 2
+  buyCost: 15
   fireGap: 0.8
   fireCooldownTime: 0
   number: 0
+  spinSpeed: 1440
   turnSpeed: 3
   spriteOffset: 0
 --- !u!58 &8883254403831799589

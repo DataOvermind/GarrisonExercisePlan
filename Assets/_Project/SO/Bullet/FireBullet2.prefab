@@ -134,10 +134,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97ea0acd60d006f48b6ef8cf7c62594b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseDamage: 20
-  firingV: 25
+  baseDamage: 40
+  firingV: 30
   lifetime: 3
   attackEffect: "\u9020\u6210\u71C3\u70E7\u4F24\u5BB3\uFF0C\u5E76\u6301\u7EED"
+  spriteOffset: 0
   attach:
     type: 2
     level1:

@@ -12,9 +12,15 @@ public class SceneLoadFadeUI : MonoBehaviour
     public static SceneLoadFadeUI Instance;
     
     public Animator animator;
+    bool _loading;
 
     void Awake()
-    {
+    {   
+        if(Instance != null&&Instance !=this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         Instance =this;
     }
 
@@ -24,13 +30,14 @@ public class SceneLoadFadeUI : MonoBehaviour
     }
 
     public IEnumerator LoadScene(string gameSceneName)
-    {
+    {   _loading =true;
         animator.SetBool("FadeIn",true);
         animator.SetBool("FadeOut",false);
-        yield return new WaitForSeconds(0.6f);
+        yield return new WaitForSecondsRealtime(0.6f);
 
         AsyncOperation async = SceneManager.LoadSceneAsync(gameSceneName);
         async.completed+=OnLoadedScene;
+        _loading =false;
         
     }
 
@@ -41,7 +48,8 @@ public class SceneLoadFadeUI : MonoBehaviour
     }
 
     public void TickSceneChange(string sceneName)
-    {
-         StartCoroutine(LoadScene(sceneName));
+    {   
+        if (_loading) return;              // 正在加载 → 忽略
+        StartCoroutine(LoadScene(sceneName));
     }
 }

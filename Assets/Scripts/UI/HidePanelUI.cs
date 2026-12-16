@@ -32,7 +32,7 @@ public class HidePanelUI : MonoBehaviour
     {
         if(isHiding)//BottomUI的线性上移和下移
         {
-            RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, Mathf.Lerp(RectTransform.anchoredPosition.y, -299, Time.deltaTime));
+            RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, Mathf.Lerp(RectTransform.anchoredPosition.y, -305, Time.deltaTime));
         }
         else
         {
@@ -43,7 +43,7 @@ public class HidePanelUI : MonoBehaviour
         {
             myRectTransform.localScale=new Vector3( myRectTransform.localScale.x, -1, myRectTransform.localScale.z);
         }
-        if(RectTransform.anchoredPosition.y+300>=298)
+        if(RectTransform.anchoredPosition.y+300>=293)
         {
             myRectTransform.localScale=new Vector3( myRectTransform.localScale.x, 1, myRectTransform.localScale.z);
         }
