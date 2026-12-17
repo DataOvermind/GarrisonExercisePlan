@@ -30,6 +30,8 @@ public class Enemy : MonoBehaviour, IPoolable
 
     float _abilityCooldown;//技能冷却计时
     Coroutine PlaySpinTower;
+    bool isStrong  =false;
+    float StrongTime ;
 
 
     void Awake()
@@ -45,6 +47,12 @@ public class Enemy : MonoBehaviour, IPoolable
     void Update()
     {   
         if (_abilityCooldown > 0f) _abilityCooldown -= Time.deltaTime;
+        if (isStrong) StrongTime -= Time.deltaTime;
+        if(StrongTime<=0f)
+        {
+            isStrong =false;
+            StrongTime =enemy.strongTime;
+        }
         EnemySteering();
     }
 
@@ -55,7 +63,7 @@ public class Enemy : MonoBehaviour, IPoolable
 
 
     public void InitandSetField(FlowField flowField,EnemyParameter p)
-    {
+    {   
         this.enemy = p;   
         _flowField =flowField;
          currentHp = enemy.maxHp; // 开局满血
@@ -64,6 +72,7 @@ public class Enemy : MonoBehaviour, IPoolable
         _isDead =false;
         _velocity =Vector2.zero;
          _smoothDir = Vector2.zero; 
+         StrongTime =enemy.strongTime;
          if (sr != null && p.sprite != null)sr.sprite = p.sprite;// 贴图也要跟着换，否则外观还是同一种
 
         if (_col != null)// 碰撞体也要跟着换
@@ -139,12 +148,16 @@ public class Enemy : MonoBehaviour, IPoolable
 
     public void TakeDamage(float damage)
     {
-        if(_isDead)return ;//已经死亡就直接返回
+        if(_isDead||isStrong)return ;//已经死亡就直接返回
         currentHp -=damage*status._vulnScale;
 
-        // ★ 特殊能力：受击时让范围内的塔旋转
-         if (enemy != null && enemy.ability == EnemyAbility.SpinTowers)
-        TrySpinTowers();
+        // 特殊能力：受击时让范围内的塔旋转
+        if (enemy != null && enemy.ability == EnemyAbility.SpinTowers)
+        {
+            TrySpinTowers();
+            isStrong =true;
+        }
+        
 
         // 闪红反馈
         if (flashRoutine != null) StopCoroutine(flashRoutine);
@@ -217,6 +230,8 @@ public class Enemy : MonoBehaviour, IPoolable
     {
         if (_abilityCooldown > 0f) return;                 // 还在冷却
         _abilityCooldown = enemy.abilityCooldown;          // 起冷却
+
+
 
         if (enemy.abilitySFX != null)
         AudioManager.Instance.PlaySFX(enemy.abilitySFX, 1f, 0f);

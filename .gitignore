@@ -115,3 +115,6 @@ InitTestScene*.unity*
 
 # 字体源文件：TMP 已烘焙为静态图集，不需要 OTF
 Assets/OTF/**/*.otf
+
+# 打包备份（如 GarrisonExercisePlan/v1.0/v1.0.zip）
+*.zip

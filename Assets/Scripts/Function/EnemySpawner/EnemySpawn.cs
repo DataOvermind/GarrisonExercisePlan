@@ -15,10 +15,11 @@ public class EnemySpawn : MonoBehaviour
     public float WaveDown ;
     [Header("解锁节奏")]
     public int startMaxIndex = 0;      // 第 1 波能用到第几个（0 = 只有第一个）
-    public int wavesPerUnlock = 2;     // 每 2 波解锁一个新怪
+    public int wavesPerUnlock ;     // 每 2 波解锁一个新怪
 
     void Start()
     {
+        wavesPerUnlock =WaveData.enemyGap;
         SortPool();  // 按价值升序,排序怪物池，保证"下标越大越强"
     }
 
@@ -150,7 +151,7 @@ public class EnemySpawn : MonoBehaviour
                 gapBetweenEnemies = Mathf.Clamp(gapBetweenEnemies,0.1f,5f);
                 yield return new WaitForSeconds(gapBetweenEnemies);   // 间隔
             }
-            gapBetweenPoints -=gapDown+WaveDown;
+            gapBetweenPoints -=gapDown+WaveDown*0.5f;
             gapBetweenPoints = Mathf.Clamp(gapBetweenPoints,0.1f,5f);
             yield return new WaitForSeconds(gapBetweenPoints);        // 换点前多等一会
         }

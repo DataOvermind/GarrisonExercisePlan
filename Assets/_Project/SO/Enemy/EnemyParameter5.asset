@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: EnemyParameter5
   m_EditorClassIdentifier: 
   sprite: {fileID: 21300000, guid: 615a1a9bcf2bebe4e92c17ce75a3bfef, type: 3}
-  maxSpeed: 50
+  maxSpeed: 13
   maxForce: 15
-  turnSpeed: 6480
+  turnSpeed: 10800
   spriteOffset: -90
   maxHp: 100
   deathVfx: {fileID: 0}

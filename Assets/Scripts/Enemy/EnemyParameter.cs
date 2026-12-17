@@ -41,6 +41,7 @@ public class EnemyParameter : ScriptableObject
     public float abilityRadius = 3f;                    // 生效半径
     public float abilityDuration = 2f;                  // 持续时间
     public float abilityCooldown = 1f;                  // 冷却
+    public float strongTime =1f;
 
     [Header("能力音效")]
     public AudioClip reflectSFX; // 3 号：金属反弹

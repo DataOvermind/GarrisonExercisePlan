@@ -12,7 +12,7 @@ public enum SpawnRule
 public class WaveManager :MonoBehaviour
 {
     public static WaveManager Instance ;//单例模式 
-    public int totalWaves = 13;//总波数
+    public int totalWaves;//总波数
     [field:SerializeField]public int currentWave { get; set; } //当前波数
     [field:SerializeField]public int aliveCount{get; set;}//当前存活敌人数量
 
@@ -26,7 +26,7 @@ public class WaveManager :MonoBehaviour
 
     [Header("价值曲线")]
     public int baseValue = 1000;//基础价值
-    public float valueMultiplier = 1.2f;//价值倍数
+    public float valueMultiplier ;//价值倍数
     public int maxValue = 10000;//最大价值
     public int currentWaveValue;//当前波次剩余价值
     
@@ -44,6 +44,8 @@ public class WaveManager :MonoBehaviour
     void Awake()
     {
         Instance = this;
+        totalWaves = WaveData.totalWave;
+        valueMultiplier  =WaveData.valueGenth;
         currentWave = 1;
         aliveCount = 0;
     }
